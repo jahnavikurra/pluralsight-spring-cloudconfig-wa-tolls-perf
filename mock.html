@@ -1,18 +1,27 @@
-Cmd+R v1.0.0 installation is successful, but the production build fails due to a Turbopack Sass resolution issue that also exists with v0.8.0.
+Implement Phase 2: Official Cmd+R v1.0.0 Header integration.
 
-Investigate and resolve the production build blocker before implementing the official Header.
+The package upgrade is complete, and the production build passes using Webpack.
 
-- Compare the existing build and build:local scripts in package.json.
-- Verify whether the working Webpack build can be safely used for production and Docker.
-- Review CI/CD pipeline compatibility.
-- Prefer a minimal build configuration change rather than modifying Cmd+R package source files.
-- Preserve all existing dependencies, design tokens, application functionality and uncommitted changes.
-- Do not downgrade Next.js or Cmd+R.
-- Do not modify node_modules as a permanent fix.
-- Do not bypass PR quality checks.
-- Do not manually edit lockfile metadata or run npm audit fix.
+Requirements:
+
+- Inspect the installed official Header SCSS, markup contract, JavaScript ESM bundle, TypeScript declarations and required dependencies.
+- Use the official Cmd+R Header component, not a custom lookalike.
+- Integrate the documented Header SCSS through our existing centralized stylesheet structure.
+- Preserve the existing semantic design-token import.
+- Reuse the existing shared Header.tsx component and preserve its public props.
+- Preserve authentication, session management, sign-out, user avatar, profile menu, role display, connection status, navigation and rightActions.
+- Integrate the required Cmd+R JavaScript safely with the React/Next.js lifecycle, avoiding duplicate initialization and event listeners.
+- Preserve the existing sidebar and dashboard layouts.
+- Do not enable application-wide resets or typography overrides.
+- Do not introduce hardcoded colors, new Tailwind utilities or duplicate components.
+- Maintain keyboard navigation, accessibility, focus states and responsive behavior.
+- Verify laptop and desktop resolutions, including 1024px, 1280px, 1440px and 1920px, plus existing mobile behavior.
+- Preserve all unrelated uncommitted changes, including ROI dashboard and pipeline changes.
+- Do not modify RBAC, API endpoints, authentication logic or middleware.
 - Do not inspect or expose credentials.
 
-Run the production build after the fix and validate the Docker build if the local environment supports it.
+Run targeted Header tests, the production build and existing quality checks.
 
-Do not implement the Header yet, commit or push automatically. Report the root cause, modified files and validation results.
+Report changed files, affected pages, validation results and remaining blockers. Do not commit or push automatically.
+
+If the official Header requires incompatible global styles or conflicts with existing navigation behavior, report the issue before applying those changes.
