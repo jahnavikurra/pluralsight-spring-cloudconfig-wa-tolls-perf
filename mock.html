@@ -1,44 +1,14 @@
-Complete the Cmd+R v1.0.0 Header and Sidebar integration across the entire IDP application.
+Restore the original orange accents, active navigation colors and icon colors that were changed during the Cmd+R Header and Sidebar integration.
 
-**Global Header**
-- Use the existing shared official Cmd+R Header component across every authenticated IDP page, including Homepage, Settings, Profile, Self-service, ADO, GitHub, Onboarding, ROI Metrics and all remaining routes.
-- Prefer shared layouts instead of duplicating Header implementations.
-- Ensure exactly one Header is rendered on each page.
+The requirement was only to match the Header and Sidebar background colors using the official Cmd+R semantic token.
 
-**Unified color scheme**
-- Use the same official Cmd+R navy background for the entire Header and Sidebar across all pages.
-- Identify and reuse the official semantic token responsible for the Header background.
-- Remove gradients, mismatched navy shades, separate background colors and unnecessary decorative color variations from the application shell.
-- Ensure the Header, Sidebar branding area, navigation area, collapsed Sidebar and bottom support section have a consistent background.
-- Use appropriate official on-color tokens for text and icons.
-- Use accessible Cmd+R hover, active and focus states to distinguish selected navigation items.
-- Do not hardcode colors or duplicate design tokens.
+- Compare against origin/develop to identify the original accent colors and interaction states.
+- Restore the original orange accents, selected navigation states, icon colors and hover states wherever they were unintentionally changed.
+- Preserve the new shared Cmd+R Header across all IDP pages.
+- Keep the Header and Sidebar background colors identical.
+- Preserve existing element placement, functionality and responsive behavior.
+- Reuse existing color tokens without introducing hardcoded colors.
+- Do not revert the Cmd+R package upgrade or other approved changes.
+- Do not modify unrelated files or refactor other components.
 
-**Preserve existing layout and functionality**
-- Use the production application as the reference for existing element placement.
-- Do not move or reorder Header icons, agent widgets, navigation links, avatar, username or role.
-- Keep existing Header actions grouped on the right as they are in production.
-- Do not center the Self Serve Home link or replace existing icons.
-- Preserve the Sidebar width, navigation structure, icons, branding and expand/collapse behavior.
-- Preserve page-specific Header actions.
-- Maintain one navigation hamburger and one profile menu.
-- Preserve authentication, session management, sign-out, RBAC, APIs and routing.
-- Preserve the Homepage dashboard, welcome banner and search functionality.
-- Maintain responsive behavior without clipping, horizontal overflow or additional scrollbars.
-
-**Code quality**
-- Reuse existing shared components and centralized SCSS.
-- Do not introduce new Tailwind utilities, hardcoded colors, unnecessary SCSS files or duplicate components.
-- Do not enable global resets or unrelated typography overrides.
-- Do not modify PR quality rules or suppression baselines.
-- Preserve unrelated uncommitted changes.
-- Report any conflict with the official Cmd+R component contract before introducing unsupported overrides.
-
-**Validation**
-- Verify Header and Sidebar background colors match using computed browser styles.
-- Verify every authenticated IDP route renders exactly one shared Header.
-- Compare Header element placement against the existing production implementation.
-- Run targeted tests, production build and existing PR quality checks.
-- Verify laptop and desktop responsiveness and existing mobile behavior.
-
-Make minimal changes. Do not redesign individual pages. Report all modified files and remaining blockers. Do not commit or push automatically.
+Make only the necessary color corrections. Report the changes and run targeted validation without repeating the full 64-route audit.
