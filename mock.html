@@ -1,15 +1,44 @@
-Review the completed Cmd+R v1.0.0 Header integration and address the remaining Header-specific requirements.
+Complete the Cmd+R v1.0.0 Header and Sidebar integration across the entire IDP application.
 
-1. Eliminate duplicate hamburger menus below 780px while preserving existing sidebar navigation. Use a supported Cmd+R configuration.
-2. Implement an accessible skip-to-content link with a valid main landmark target at the appropriate layout level. Do not remove accessibility features or suppress audit findings.
-3. Review the official 1208px content-width constraint and verify Header alignment across laptop and desktop resolutions. Use an officially supported full-width configuration if available.
-4. Verify that no PR quality rules, suppression baselines or validation thresholds were modified.
-5. Preserve authentication, profile, navigation, RBAC, sidebar and existing application functionality.
-6. Do not modify unrelated ROI dashboard changes.
-7. Do not introduce hardcoded colors, unnecessary SCSS files, new Tailwind utilities or global resets.
+**Global Header**
+- Use the existing shared official Cmd+R Header component across every authenticated IDP page, including Homepage, Settings, Profile, Self-service, ADO, GitHub, Onboarding, ROI Metrics and all remaining routes.
+- Prefer shared layouts instead of duplicating Header implementations.
+- Ensure exactly one Header is rendered on each page.
 
-Run targeted tests and a production build after the changes. Perform focused responsive validation at 375px, 768px, 1024px, 1280px, 1440px and 1920px.
+**Unified color scheme**
+- Use the same official Cmd+R navy background for the entire Header and Sidebar across all pages.
+- Identify and reuse the official semantic token responsible for the Header background.
+- Remove gradients, mismatched navy shades, separate background colors and unnecessary decorative color variations from the application shell.
+- Ensure the Header, Sidebar branding area, navigation area, collapsed Sidebar and bottom support section have a consistent background.
+- Use appropriate official on-color tokens for text and icons.
+- Use accessible Cmd+R hover, active and focus states to distinguish selected navigation items.
+- Do not hardcode colors or duplicate design tokens.
 
-Report any conflicts with the official Cmd+R component contract before making unsupported customizations.
+**Preserve existing layout and functionality**
+- Use the production application as the reference for existing element placement.
+- Do not move or reorder Header icons, agent widgets, navigation links, avatar, username or role.
+- Keep existing Header actions grouped on the right as they are in production.
+- Do not center the Self Serve Home link or replace existing icons.
+- Preserve the Sidebar width, navigation structure, icons, branding and expand/collapse behavior.
+- Preserve page-specific Header actions.
+- Maintain one navigation hamburger and one profile menu.
+- Preserve authentication, session management, sign-out, RBAC, APIs and routing.
+- Preserve the Homepage dashboard, welcome banner and search functionality.
+- Maintain responsive behavior without clipping, horizontal overflow or additional scrollbars.
 
-Do not run extensive repository-wide refactoring, commit or push automatically.
+**Code quality**
+- Reuse existing shared components and centralized SCSS.
+- Do not introduce new Tailwind utilities, hardcoded colors, unnecessary SCSS files or duplicate components.
+- Do not enable global resets or unrelated typography overrides.
+- Do not modify PR quality rules or suppression baselines.
+- Preserve unrelated uncommitted changes.
+- Report any conflict with the official Cmd+R component contract before introducing unsupported overrides.
+
+**Validation**
+- Verify Header and Sidebar background colors match using computed browser styles.
+- Verify every authenticated IDP route renders exactly one shared Header.
+- Compare Header element placement against the existing production implementation.
+- Run targeted tests, production build and existing PR quality checks.
+- Verify laptop and desktop responsiveness and existing mobile behavior.
+
+Make minimal changes. Do not redesign individual pages. Report all modified files and remaining blockers. Do not commit or push automatically.
