@@ -1,23 +1,19 @@
-We are starting a fresh Cmd+R design system integration in our Next.js React Developer Hub on a new feature branch.
+Upgrade the existing @nfcu/cmdr-core v0.8.0 to v1.0.0 using the official nfcu-cmdr-core-1.0.0.tgz file placed in the repository root.
 
-Our initial goal is to integrate the official Cmd+R Header component.
+- Inspect the new TGZ and verify the official Header SCSS, JavaScript ESM bundle, design tokens and package exports.
+- Review breaking changes between v0.8.0 and v1.0.0.
+- Install using npm install ./nfcu-cmdr-core-1.0.0.tgz.
+- Update package.json, package-lock.json and the Dockerfile to reference v1.0.0.
+- Verify existing Cmd+R imports and component compatibility.
+- Remove the old TGZ only after confirming no references remain.
+- Run npm ci and the production build.
+- Report modified files and validation results.
 
-Cmd+R is not currently installed.
+Do not implement the Header yet.
+Do not enable global resets or typography overrides.
+Do not modify unrelated dependencies or existing functionality.
+Preserve all existing uncommitted changes.
+Do not inspect or expose credentials or modify registry, proxy or SSL settings.
+Do not commit or push automatically.
 
-Inspect the repository before making any changes:
-
-1. Review package.json, lock files, npm registry configuration and existing dependencies.
-2. Review the existing AppShell, Header, Sidebar and shared components.
-3. Inspect global.scss, _tokens.scss, theme.scss and global stylesheet import order.
-4. Identify existing Header functionality, including authentication, user profile, navigation, search and responsive behavior.
-5. Identify potential conflicts between Cmd+R global styles and our existing SCSS.
-6. Determine the appropriate location for integrating Cmd+R design tokens and component styles.
-7. Prepare a minimal integration plan for the official Header component.
-
-Do not install packages or modify any files yet.
-
-Do not refactor unrelated components or pages.
-
-Preserve all existing functionality, routing, RBAC, authentication, APIs, responsive layouts and PR quality checks.
-
-Provide an inspection report, recommended integration approach and list of files that would need modification.
+Keep this phase limited to the package upgrade.
