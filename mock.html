@@ -1,19 +1,18 @@
-Upgrade the existing @nfcu/cmdr-core v0.8.0 to v1.0.0 using the official nfcu-cmdr-core-1.0.0.tgz file placed in the repository root.
+Cmd+R v1.0.0 installation is successful, but the production build fails due to a Turbopack Sass resolution issue that also exists with v0.8.0.
 
-- Inspect the new TGZ and verify the official Header SCSS, JavaScript ESM bundle, design tokens and package exports.
-- Review breaking changes between v0.8.0 and v1.0.0.
-- Install using npm install ./nfcu-cmdr-core-1.0.0.tgz.
-- Update package.json, package-lock.json and the Dockerfile to reference v1.0.0.
-- Verify existing Cmd+R imports and component compatibility.
-- Remove the old TGZ only after confirming no references remain.
-- Run npm ci and the production build.
-- Report modified files and validation results.
+Investigate and resolve the production build blocker before implementing the official Header.
 
-Do not implement the Header yet.
-Do not enable global resets or typography overrides.
-Do not modify unrelated dependencies or existing functionality.
-Preserve all existing uncommitted changes.
-Do not inspect or expose credentials or modify registry, proxy or SSL settings.
-Do not commit or push automatically.
+- Compare the existing build and build:local scripts in package.json.
+- Verify whether the working Webpack build can be safely used for production and Docker.
+- Review CI/CD pipeline compatibility.
+- Prefer a minimal build configuration change rather than modifying Cmd+R package source files.
+- Preserve all existing dependencies, design tokens, application functionality and uncommitted changes.
+- Do not downgrade Next.js or Cmd+R.
+- Do not modify node_modules as a permanent fix.
+- Do not bypass PR quality checks.
+- Do not manually edit lockfile metadata or run npm audit fix.
+- Do not inspect or expose credentials.
 
-Keep this phase limited to the package upgrade.
+Run the production build after the fix and validate the Docker build if the local environment supports it.
+
+Do not implement the Header yet, commit or push automatically. Report the root cause, modified files and validation results.
