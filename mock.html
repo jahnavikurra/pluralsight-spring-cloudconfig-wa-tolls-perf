@@ -1,14 +1,15 @@
-Use the official Cmd+R Header layout, styles and semantic design tokens while preserving our existing sidebar navigation.
+Review the completed Cmd+R v1.0.0 Header integration and address the remaining Header-specific requirements.
 
-- Keep only one hamburger menu button on smaller screens.
-- Preserve the existing MobileMenuButton functionality and accessible name "Open navigation menu".
-- Avoid duplicate navigation menus and popovers.
-- Preserve all existing desktop and mobile navigation functionality.
-- Use the official Cmd+R navy surface and appropriate on-color tokens for profile text, icons and actions.
-- Preserve the existing sidebar branding without adding a duplicate logo.
-- Implement the accessible skip link with a valid main content target.
-- Only initialize Cmd+R JavaScript if required by the selected supported Header configuration.
-- Do not enable global resets or typography overrides.
-- Maintain responsive layouts without clipping, overflow or duplicate scrolling.
+1. Eliminate duplicate hamburger menus below 780px while preserving existing sidebar navigation. Use a supported Cmd+R configuration.
+2. Implement an accessible skip-to-content link with a valid main landmark target at the appropriate layout level. Do not remove accessibility features or suppress audit findings.
+3. Review the official 1208px content-width constraint and verify Header alignment across laptop and desktop resolutions. Use an officially supported full-width configuration if available.
+4. Verify that no PR quality rules, suppression baselines or validation thresholds were modified.
+5. Preserve authentication, profile, navigation, RBAC, sidebar and existing application functionality.
+6. Do not modify unrelated ROI dashboard changes.
+7. Do not introduce hardcoded colors, unnecessary SCSS files, new Tailwind utilities or global resets.
 
-If any of these requirements conflict with the official Header component contract, report the conflict before implementing.
+Run targeted tests and a production build after the changes. Perform focused responsive validation at 375px, 768px, 1024px, 1280px, 1440px and 1920px.
+
+Report any conflicts with the official Cmd+R component contract before making unsupported customizations.
+
+Do not run extensive repository-wide refactoring, commit or push automatically.
