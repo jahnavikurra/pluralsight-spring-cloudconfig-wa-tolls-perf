@@ -1,14 +1,19 @@
-Restore the original orange accents, active navigation colors and icon colors that were changed during the Cmd+R Header and Sidebar integration.
+Update the existing shared Cmd+R Header branding across all authenticated IDP pages.
 
-The requirement was only to match the Header and Sidebar background colors using the official Cmd+R semantic token.
+- Add the official Navy Federal Credit Union logo on the left side of the Header.
+- Inspect existing repository assets and Cmd+R brand resources for an approved white/inverse logo suitable for the navy background.
+- Display Developer Hub next to the logo with a subtle vertical separator and appropriate spacing.
+- Move the existing Developer Hub branding from the Sidebar to the Header to avoid duplication.
+- Preserve the existing application version indicator and Sidebar collapse functionality.
+- Maintain the existing Cmd+R Header height and full-width layout.
+- Preserve the identical Header and Sidebar background using the existing Cmd+R semantic token.
+- Keep all existing right-aligned icons, agent widgets, navigation links, avatar, username and role in their current positions and order.
+- Preserve all existing orange accents, active navigation colors, hover states and icon colors.
+- Ensure the logo maintains its original aspect ratio and remains responsive across laptop, desktop and mobile resolutions.
+- Reuse existing shared components and centralized SCSS.
+- Do not introduce hardcoded colors, new Tailwind utilities or unnecessary SCSS files.
+- Do not modify unrelated pages, functionality, authentication, RBAC or APIs.
 
-- Compare against origin/develop to identify the original accent colors and interaction states.
-- Restore the original orange accents, selected navigation states, icon colors and hover states wherever they were unintentionally changed.
-- Preserve the new shared Cmd+R Header across all IDP pages.
-- Keep the Header and Sidebar background colors identical.
-- Preserve existing element placement, functionality and responsive behavior.
-- Reuse existing color tokens without introducing hardcoded colors.
-- Do not revert the Cmd+R package upgrade or other approved changes.
-- Do not modify unrelated files or refactor other components.
+If an approved inverse logo is unavailable, report it before proceeding. Do not create or recolor the corporate logo manually.
 
-Make only the necessary color corrections. Report the changes and run targeted validation without repeating the full 64-route audit.
+Limit changes strictly to branding placement. Run targeted Header tests and a production build. Do not repeat the full responsive audit, commit or push automatically.
