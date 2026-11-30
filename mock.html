@@ -1,27 +1,14 @@
-Implement Phase 2: Official Cmd+R v1.0.0 Header integration.
+Use the official Cmd+R Header layout, styles and semantic design tokens while preserving our existing sidebar navigation.
 
-The package upgrade is complete, and the production build passes using Webpack.
+- Keep only one hamburger menu button on smaller screens.
+- Preserve the existing MobileMenuButton functionality and accessible name "Open navigation menu".
+- Avoid duplicate navigation menus and popovers.
+- Preserve all existing desktop and mobile navigation functionality.
+- Use the official Cmd+R navy surface and appropriate on-color tokens for profile text, icons and actions.
+- Preserve the existing sidebar branding without adding a duplicate logo.
+- Implement the accessible skip link with a valid main content target.
+- Only initialize Cmd+R JavaScript if required by the selected supported Header configuration.
+- Do not enable global resets or typography overrides.
+- Maintain responsive layouts without clipping, overflow or duplicate scrolling.
 
-Requirements:
-
-- Inspect the installed official Header SCSS, markup contract, JavaScript ESM bundle, TypeScript declarations and required dependencies.
-- Use the official Cmd+R Header component, not a custom lookalike.
-- Integrate the documented Header SCSS through our existing centralized stylesheet structure.
-- Preserve the existing semantic design-token import.
-- Reuse the existing shared Header.tsx component and preserve its public props.
-- Preserve authentication, session management, sign-out, user avatar, profile menu, role display, connection status, navigation and rightActions.
-- Integrate the required Cmd+R JavaScript safely with the React/Next.js lifecycle, avoiding duplicate initialization and event listeners.
-- Preserve the existing sidebar and dashboard layouts.
-- Do not enable application-wide resets or typography overrides.
-- Do not introduce hardcoded colors, new Tailwind utilities or duplicate components.
-- Maintain keyboard navigation, accessibility, focus states and responsive behavior.
-- Verify laptop and desktop resolutions, including 1024px, 1280px, 1440px and 1920px, plus existing mobile behavior.
-- Preserve all unrelated uncommitted changes, including ROI dashboard and pipeline changes.
-- Do not modify RBAC, API endpoints, authentication logic or middleware.
-- Do not inspect or expose credentials.
-
-Run targeted Header tests, the production build and existing quality checks.
-
-Report changed files, affected pages, validation results and remaining blockers. Do not commit or push automatically.
-
-If the official Header requires incompatible global styles or conflicts with existing navigation behavior, report the issue before applying those changes.
+If any of these requirements conflict with the official Header component contract, report the conflict before implementing.
