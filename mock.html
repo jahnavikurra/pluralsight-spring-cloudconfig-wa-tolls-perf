@@ -1,19 +1,5 @@
-Fix the global Header navigation regression and restore the original navigation link appearance across all IDP pages.
+Review the three modified Header-related files, commit the navigation styling and routing fixes, and push to the current feature branch.
 
-- Investigate why existing Header navigation is not working after the Cmd+R integration.
-- Compare navigation links, href values, handlers and destinations against the last working implementation in develop.
-- Restore all original navigation functionality.
-- Remove the unwanted filled button, pill, background and border styling from Header navigation links across all pages.
-- Display Self Serve Home, Onboarding Home, Back to Portal and all other existing Header navigation links as plain text, matching their original appearance.
-- Change only the navigation text color to the appropriate official Cmd+R on-dark semantic token.
-- Preserve original font size, font weight, placement, spacing and ordering.
-- Maintain accessible hover and keyboard focus indicators.
-- Apply the fix centrally through the shared Header component and existing SCSS, not individually on each page.
-- Preserve actual action buttons, agent widgets, icons, profile controls and Sidebar selected states.
-- Preserve the official logo, Developer Hub branding, navy backgrounds and all orange accents.
-- Do not introduce hardcoded HEX, RGB or other color values.
-- Do not modify authentication, RBAC, APIs, page layouts or unrelated functionality.
+Use the commit message: "Fix shared Header navigation styling and Settings route"
 
-Verify actual navigation by clicking the links across all Header variants. Confirm that the unwanted button styling is removed consistently.
-
-Make minimal changes only. Report the root cause, modified files and validation results. Do not redesign, commit or push automatically.
+Do not include unrelated changes, modify quality rules or merge into develop or master.
