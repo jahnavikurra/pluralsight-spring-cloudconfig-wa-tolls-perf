@@ -1,5 +1,18 @@
-Review the three modified Header-related files, commit the navigation styling and routing fixes, and push to the current feature branch.
+Fix the actual PR Check pipeline failure identified in useProfileImage.ts and landing.test.tsx.
 
-Use the commit message: "Fix shared Header navigation styling and Settings route"
+- Investigate why localStorage is undefined in the CI test environment.
+- Compare the local Node.js version, Vitest configuration, jsdom setup and test setup files against the pipeline environment using Node.js 26.x.
+- Investigate why CI runs 1,409 tests while local execution runs 1,266 tests.
+- Reproduce the failure using the same dependency versions, test command and PR merge revision as CI.
+- Fix browser storage initialization or test environment configuration at the appropriate shared level.
+- Ensure useProfileImage safely handles unavailable browser storage without changing existing profile image behavior.
+- Reuse existing test utilities instead of adding duplicate mocks to individual test files.
+- Preserve Header, Sidebar, Cmd+R integration, authentication, RBAC and existing functionality.
+- Do not skip tests, reduce coverage thresholds, suppress errors or modify quality gates.
+- Do not modify chart dimensions to address unrelated warnings.
 
-Do not include unrelated changes, modify quality rules or merge into develop or master.
+Run the same npm run test:coverage command used in the PR Check pipeline and verify coverage/lcov.info is generated.
+
+Report the root cause, modified files, total tests executed, failed tests and coverage results.
+
+Do not commit or push automatically.
