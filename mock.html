@@ -1,11 +1,15 @@
-Reduce the excessive spacing between the Navy Federal logo, vertical separator and Developer Hub branding in the shared Header.
+Replace the current NF_DIGITAL_ffffff.svg in the shared Header with NFCU_DIGITAL_ffffff.svg from src/assets.
 
-- Use balanced spacing of approximately 12–16px on both sides of the separator, subject to official logo clear-space requirements.
-- Remove unnecessary margins, padding or nested container gaps.
-- Keep both logos, application name and version vertically aligned.
-- Use existing Cmd+R spacing tokens.
-- Apply the change globally through the shared Header.
-- Preserve logo sizes, Header height, colors, orange accents and all existing functionality.
-- Do not change any other Header elements or Sidebar styles.
+The new logo must display the complete official Navy Federal Credit Union stacked branding, including the Credit Union wording.
 
-Make only this spacing adjustment. Perform a quick visual check without repeating the full test suite.
+- Use the existing Cmd+R Header logo slot and Next.js Image component.
+- Preserve the original SVG aspect ratio and official artwork.
+- Adjust only the logo sizing if necessary to ensure Credit Union is clearly readable.
+- Maintain the existing Header height and official brand clear-space requirements.
+- Preserve the separator, Developer Hub logo, name, version and current spacing.
+- Remove the previous NF_DIGITAL_ffffff.svg asset if it is no longer referenced.
+- Use existing Cmd+R tokens and shared SCSS without hardcoded colors.
+- Apply consistently across all IDP pages.
+- Do not change the Sidebar, orange accents, navigation or other Header elements.
+
+Make minimal changes and perform targeted visual validation only. Do not commit or push automatically.
