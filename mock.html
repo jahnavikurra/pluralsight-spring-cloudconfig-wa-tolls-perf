@@ -1,21 +1,42 @@
-Adjust only the branding layout of the existing shared Cmd+R Header.
+Apply the latest Header and Sidebar visual refinements consistently across all authenticated IDP pages.
 
-- Inspect Cmd+R v1.0.0 Header documentation, Brand Guidelines and available logo assets.
-- Use the official compact Navy Federal logo variant suitable for the navy Header, if available.
-- Place the Navy Federal logo at the far-left edge of the application Header, above the Sidebar area.
-- Adjust the logo size according to official brand guidelines and preserve its aspect ratio.
-- Add a subtle vertical separator after the Navy Federal logo.
-- Move the existing Developer Hub logo, application name and version from the Sidebar to the Header, immediately to the right of the separator.
-- Preserve the original Developer Hub logo, including its existing orange accents.
-- Remove only the duplicate Developer Hub branding from the Sidebar.
-- Preserve the Sidebar collapse control and all navigation items.
-- Maintain the same navy background for the Header and Sidebar.
-- Do not change existing orange accents, selected states, icon colors or hover states.
-- Do not change the placement of existing right-aligned Header actions, user avatar, username or role.
-- Apply the branding consistently through the shared Header across all IDP pages.
-- Ensure responsive sizing without clipping, stretching or horizontal overflow.
-- Reuse centralized SCSS and official Cmd+R tokens.
+**Header**
+- Use the existing shared Cmd+R v1.0.0 Header.
+- Keep the Navy Federal logo on the far left.
+- Slightly increase the Developer Hub logo and application name size for better visual balance.
+- Maintain proper alignment between the corporate logo, vertical separator, Developer Hub logo, name and version.
+- Add a subtle bottom divider using an existing Cmd+R semantic border token.
+- Preserve the existing Header height and full-width layout.
+- Do not change the placement or ordering of existing right-aligned icons, navigation links, agent widgets, avatar, username and role.
 
-If the appropriate official Navy Federal logo variant is unavailable, report the available options before replacing the existing asset.
+**Sidebar**
+- Reduce unnecessary empty space above the navigation.
+- Improve the alignment of the existing collapse/expand control.
+- Maintain consistent navigation spacing across all Sidebar variants.
+- Preserve the existing Sidebar width, navigation hierarchy and scrolling behavior.
+- Keep all existing orange accents, selected navigation colors, icon colors and hover states unchanged.
 
-Limit the changes strictly to branding size and placement. Do not redesign the application or modify unrelated functionality. Run targeted validation only.
+**Global consistency**
+- Apply these changes centrally through existing shared components and SCSS.
+- Ensure consistent appearance across Homepage, ADO, GitHub, Self-service, Onboarding, My Teams, My Pipelines, My Repositories, ROI Metrics, Settings, Profile, Service Catalog, AI Agents and all remaining authenticated pages.
+- Preserve page-specific navigation and Header actions.
+- Maintain the same Cmd+R navy background for the Header and Sidebar.
+- Ensure every applicable page renders exactly one shared Header.
+- Preserve existing public and login page layouts.
+
+**Restrictions**
+- Do not redesign individual pages.
+- Do not change existing content alignment, forms, cards, charts or dashboard layouts.
+- Do not change any colors beyond the requested subtle divider.
+- Do not introduce hardcoded colors, duplicate components, new Tailwind utilities or unnecessary SCSS files.
+- Preserve authentication, RBAC, APIs, routing and existing functionality.
+- Do not modify unrelated uncommitted changes or quality rules.
+
+**Validation**
+- Verify consistency across all Header and Sidebar variants.
+- Check responsive behavior at 375px, 768px, 1024px, 1280px, 1440px and 1920px.
+- Verify there is no clipping, horizontal overflow or unexpected scrolling.
+- Run targeted component tests and the production build.
+- Report modified files and any pages that do not inherit the shared styling.
+
+Make minimal changes only. Do not repeat an extensive repository-wide audit, commit or push automatically.
