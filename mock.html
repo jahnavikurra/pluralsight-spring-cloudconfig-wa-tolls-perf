@@ -1,11 +1,11 @@
-Complete the remaining Header-specific code quality cleanup.
+Reduce the excessive spacing between the Navy Federal logo, vertical separator and Developer Hub branding in the shared Header.
 
-- Resolve the four existing TypeScript any errors in Header.tsx using appropriate types.
-- Review the two window.location.assign warnings and fix them only if existing authentication and redirect behavior can be preserved.
-- Verify that all remaining Header imports, props, styles and handlers are used.
-- Preserve the current official logo, Cmd+R component structure, branding, colors, orange accents and responsive layout.
-- Do not change authentication behavior, RBAC, APIs or navigation functionality.
-- Do not suppress ESLint warnings or modify quality rules.
-- Do not touch the unrelated ROI Metrics findings.
+- Use balanced spacing of approximately 12–16px on both sides of the separator, subject to official logo clear-space requirements.
+- Remove unnecessary margins, padding or nested container gaps.
+- Keep both logos, application name and version vertically aligned.
+- Use existing Cmd+R spacing tokens.
+- Apply the change globally through the shared Header.
+- Preserve logo sizes, Header height, colors, orange accents and all existing functionality.
+- Do not change any other Header elements or Sidebar styles.
 
-Run targeted Header tests and ESLint validation only. Report any findings that cannot be safely resolved.
+Make only this spacing adjustment. Perform a quick visual check without repeating the full test suite.
