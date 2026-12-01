@@ -1,12 +1,35 @@
-Fix the unnecessary top spacing in all shared IDP Sidebar variants.
+Update the shared Cmd+R v1.0.0 Header using the official `NFCU_DIGITAL_ffffff.svg` logo that I copied into the existing `img` folder.
 
-- Remove any leftover empty branding container, padding or reserved height after moving Developer Hub branding to the Header.
-- Align the existing Sidebar collapse arrow with the first navigation section heading wherever applicable.
-- Start Sidebar navigation closer to the Header.
-- Apply consistent spacing across all IDP pages, including Homepage, My Space, Self-service and other Sidebar variants.
-- Preserve the current Header branding, logo sizes and placement.
-- Preserve all existing colors, orange accents, icons, selected states and hover states.
-- Preserve Sidebar width, functionality and responsive behavior.
-- Reuse existing shared SCSS and Cmd+R spacing tokens.
+**Logo integration**
+- Locate the new SVG and use the repository's existing asset-loading convention.
+- Reuse the existing shared Header branding component if available. Otherwise, extract a reusable branding component only if necessary.
+- Use the official Cmd+R Header logo slot wherever supported.
+- Remove the previous inline SVG, CSS recoloring, filters and temporary logo implementation.
+- Preserve the official logo artwork, aspect ratio and brand clear-space requirements.
+- Fit the logo within the existing Header height.
+- Keep the Navy Federal logo on the far left, followed by the separator, Developer Hub logo, name and version.
 
-Make minimal changes only. Do not modify page content, redesign components or repeat the full responsive audit.
+**Header code cleanup**
+- Review all Header-related components, imports, props, hooks, handlers, CSS classes and SCSS.
+- Remove unused code, redundant styles, obsolete logo references and duplicate Header implementations.
+- Remove unused assets only after verifying there are no references anywhere in the repository.
+- Consolidate duplicate Header styling into the existing shared SCSS.
+- Follow React, TypeScript, SCSS and Cmd+R best practices.
+- Do not create unnecessary components, files or design tokens.
+- Do not modify the installed Cmd+R package.
+
+**Preserve existing functionality**
+- Apply the same shared Header across all authenticated IDP pages.
+- Preserve the placement and order of existing icons, agent widgets, navigation links, username, avatar and role.
+- Preserve the matching Header and Sidebar navy background.
+- Preserve all existing orange accents, active states, hover states and icon colors.
+- Preserve authentication, RBAC, routing, accessibility and responsive behavior.
+- Do not modify the Sidebar or individual page layouts.
+
+**Validation**
+- Verify that the new logo loads correctly across all shared Header variants.
+- Verify there are no broken asset references, unused imports or duplicate Header implementations.
+- Run targeted Header tests, lint checks and production build.
+- Report modified files, deleted code and remaining issues.
+
+Limit the cleanup strictly to Header-related code. Do not modify unrelated functionality, quality rules or suppression baselines. Do not repeat the full responsive audit, commit or push automatically.
