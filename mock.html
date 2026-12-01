@@ -1,15 +1,19 @@
-Replace the current NF_DIGITAL_ffffff.svg in the shared Header with NFCU_DIGITAL_ffffff.svg from src/assets.
+Fix the global Header navigation regression and restore the original navigation link appearance across all IDP pages.
 
-The new logo must display the complete official Navy Federal Credit Union stacked branding, including the Credit Union wording.
+- Investigate why existing Header navigation is not working after the Cmd+R integration.
+- Compare navigation links, href values, handlers and destinations against the last working implementation in develop.
+- Restore all original navigation functionality.
+- Remove the unwanted filled button, pill, background and border styling from Header navigation links across all pages.
+- Display Self Serve Home, Onboarding Home, Back to Portal and all other existing Header navigation links as plain text, matching their original appearance.
+- Change only the navigation text color to the appropriate official Cmd+R on-dark semantic token.
+- Preserve original font size, font weight, placement, spacing and ordering.
+- Maintain accessible hover and keyboard focus indicators.
+- Apply the fix centrally through the shared Header component and existing SCSS, not individually on each page.
+- Preserve actual action buttons, agent widgets, icons, profile controls and Sidebar selected states.
+- Preserve the official logo, Developer Hub branding, navy backgrounds and all orange accents.
+- Do not introduce hardcoded HEX, RGB or other color values.
+- Do not modify authentication, RBAC, APIs, page layouts or unrelated functionality.
 
-- Use the existing Cmd+R Header logo slot and Next.js Image component.
-- Preserve the original SVG aspect ratio and official artwork.
-- Adjust only the logo sizing if necessary to ensure Credit Union is clearly readable.
-- Maintain the existing Header height and official brand clear-space requirements.
-- Preserve the separator, Developer Hub logo, name, version and current spacing.
-- Remove the previous NF_DIGITAL_ffffff.svg asset if it is no longer referenced.
-- Use existing Cmd+R tokens and shared SCSS without hardcoded colors.
-- Apply consistently across all IDP pages.
-- Do not change the Sidebar, orange accents, navigation or other Header elements.
+Verify actual navigation by clicking the links across all Header variants. Confirm that the unwanted button styling is removed consistently.
 
-Make minimal changes and perform targeted visual validation only. Do not commit or push automatically.
+Make minimal changes only. Report the root cause, modified files and validation results. Do not redesign, commit or push automatically.
