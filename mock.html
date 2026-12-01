@@ -1,35 +1,11 @@
-Update the shared Cmd+R v1.0.0 Header using the official `NFCU_DIGITAL_ffffff.svg` logo that I copied into the existing `img` folder.
+Complete the remaining Header-specific code quality cleanup.
 
-**Logo integration**
-- Locate the new SVG and use the repository's existing asset-loading convention.
-- Reuse the existing shared Header branding component if available. Otherwise, extract a reusable branding component only if necessary.
-- Use the official Cmd+R Header logo slot wherever supported.
-- Remove the previous inline SVG, CSS recoloring, filters and temporary logo implementation.
-- Preserve the official logo artwork, aspect ratio and brand clear-space requirements.
-- Fit the logo within the existing Header height.
-- Keep the Navy Federal logo on the far left, followed by the separator, Developer Hub logo, name and version.
+- Resolve the four existing TypeScript any errors in Header.tsx using appropriate types.
+- Review the two window.location.assign warnings and fix them only if existing authentication and redirect behavior can be preserved.
+- Verify that all remaining Header imports, props, styles and handlers are used.
+- Preserve the current official logo, Cmd+R component structure, branding, colors, orange accents and responsive layout.
+- Do not change authentication behavior, RBAC, APIs or navigation functionality.
+- Do not suppress ESLint warnings or modify quality rules.
+- Do not touch the unrelated ROI Metrics findings.
 
-**Header code cleanup**
-- Review all Header-related components, imports, props, hooks, handlers, CSS classes and SCSS.
-- Remove unused code, redundant styles, obsolete logo references and duplicate Header implementations.
-- Remove unused assets only after verifying there are no references anywhere in the repository.
-- Consolidate duplicate Header styling into the existing shared SCSS.
-- Follow React, TypeScript, SCSS and Cmd+R best practices.
-- Do not create unnecessary components, files or design tokens.
-- Do not modify the installed Cmd+R package.
-
-**Preserve existing functionality**
-- Apply the same shared Header across all authenticated IDP pages.
-- Preserve the placement and order of existing icons, agent widgets, navigation links, username, avatar and role.
-- Preserve the matching Header and Sidebar navy background.
-- Preserve all existing orange accents, active states, hover states and icon colors.
-- Preserve authentication, RBAC, routing, accessibility and responsive behavior.
-- Do not modify the Sidebar or individual page layouts.
-
-**Validation**
-- Verify that the new logo loads correctly across all shared Header variants.
-- Verify there are no broken asset references, unused imports or duplicate Header implementations.
-- Run targeted Header tests, lint checks and production build.
-- Report modified files, deleted code and remaining issues.
-
-Limit the cleanup strictly to Header-related code. Do not modify unrelated functionality, quality rules or suppression baselines. Do not repeat the full responsive audit, commit or push automatically.
+Run targeted Header tests and ESLint validation only. Report any findings that cannot be safely resolved.
