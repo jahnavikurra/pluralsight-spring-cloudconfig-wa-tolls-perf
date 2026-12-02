@@ -1,46 +1,25 @@
-Update the existing isolated My Team UX preview using the attached three Figma designs as the approved visual reference.
+The current My Team UX preview will be used as the visual reference for developer implementation.
 
-The Figma designs are the source of truth for layout, spacing, alignment, information hierarchy, card placement and arrangement. The official Cmd+R v1.0.0 documentation and installed @nfcu/cmdr-core package are the source of truth for component styling.
+Preserve the current Figma arrangement, spacing, alignment and Cmd+R styling.
 
-Do not generate additional design alternatives or redesign the screens independently.
+Prepare a developer handoff document based on the actual IDP repository and installed Cmd+R v1.0.0 package.
 
-**Overview tab**
-- Follow the Figma page heading, subtitle, underline tabs and compact identity strip.
-- Display four KPI cards in one responsive row with icons, labels and values.
-- Arrange Access Footprint and Top Affiliations side by side.
-- Retain the donut chart and compact horizontal bar chart arrangement.
+- Identify every official Cmd+R component used in the preview, including its supported import path and markup.
+- Identify existing IDP shared React components that can be reused.
+- Identify which existing shared components require Cmd+R migration.
+- Identify missing components that require reusable React wrappers.
+- Check the existing icon library before creating custom icons.
+- Identify which custom SCSS can be eliminated by using official components or mixins.
+- Specify exactly where developers should add each component and its SCSS.
+- Separate reusable dashboard styles from My Team-specific layout styles.
+- Restore existing information icons, tooltips and About this data information.
+- Document all intentional deviations from official Cmd+R documentation.
+- Provide responsive specifications, accessibility requirements and test acceptance criteria.
 
-**Azure DevOps tab**
-- Display three equal-width KPI cards.
-- Arrange Access by Department, Projects and Groups by Membership Rows in three aligned cards.
-- Use compact donut and horizontal bar charts as shown in Figma.
-- Place Detailed Access below the charts as a full-width table.
-- Retain all existing columns, search and Export CSV functionality.
-- Use neutral table headings instead of heavy navy backgrounds, following the official documented table style.
+All new implementation must follow official Cmd+R standards. Existing untouched legacy code is allowed until separately refactored.
 
-**GitHub tab**
-- Display two equal-width KPI cards.
-- Arrange Teams per Organization and Organizations & Teams side by side.
-- Retain horizontal bars, organization search, expandable organization rows and team labels.
+Do not copy prototype HTML or figma.scss directly into production code. Do not create duplicate components or introduce hardcoded colors.
 
-**Styling requirements**
-- Match Figma spacing, padding, alignment, proportions and information density as closely as possible using documented Cmd+R tokens and layout patterns.
-- Use official Cmd+R components wherever available.
-- Reuse existing shared React components and verified semantic tokens.
-- Use consistent card borders, border radius, elevation and typography.
-- Avoid excessive shadows, dark section headers, oversized buttons and unnecessary whitespace.
-- Keep custom SCSS minimal and reusable.
-- Do not introduce hardcoded colors, new Tailwind utilities or duplicate component styles.
-- Preserve the existing approved IDP Header, Sidebar, logos and orange accents.
+Update HANDOFF.md with the complete implementation guidance.
 
-**Responsive requirements**
-- Utilize the available content width without unnecessary maximum-width restrictions.
-- Maintain the Figma arrangement at desktop resolutions.
-- Adapt card grids naturally on laptop, tablet and mobile.
-- Avoid horizontal page overflow, clipped text and unnecessary nested scrollbars.
-
-Update only the isolated UX preview running on port 4100 using synthetic mock data.
-
-Do not modify the production My Team page, shared application components, APIs, authentication, RBAC or pipeline configuration.
-
-Provide standalone browser URLs for all three tabs and report any Figma styling that conflicts with official Cmd+R documentation.
+Do not modify the production application yet.
