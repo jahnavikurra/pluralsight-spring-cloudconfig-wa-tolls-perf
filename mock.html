@@ -1,38 +1,7 @@
-Act as a senior enterprise UX designer specializing in internal developer portals and the official Cmd+R design system.
+Provide standalone browser URLs for each UX alternative and each My Team tab without the design selection toolbar, preview container or outer scrollbar.
 
-I want to redesign the existing My Team screen for UX review and Figma handoff, not implement production application changes yet.
+Support full-height capture for Figma and responsive viewport sizes.
 
-**Design requirements:**
+Use only synthetic mock data, verified Cmd+R components and official design tokens.
 
-- Inspect the existing My Team screen and understand all its data, sections, actions and functionality.
-- Review the official Cmd+R documentation and installed @nfcu/cmdr-core v1.0.0 package.
-- Use actual official components, semantic colors, typography, spacing, grid layouts, icons and interaction patterns.
-- Do not simply recolor the existing page.
-- Improve visual hierarchy, information density, card alignment, readability and usability.
-- Retain the existing approved Header, Sidebar, logos and orange accents.
-- Do not introduce additional data or functionality that does not exist on the current page.
-
-**Design alternatives:**
-
-Create three distinct UX alternatives:
-
-1. Clean enterprise dashboard.
-2. Compact, information-rich dashboard.
-3. Modern card-based dashboard.
-
-**Preview requirements:**
-
-- Create an isolated local design preview using realistic synthetic data.
-- Do not modify the existing production My Team page.
-- Reuse official Cmd+R component styles directly from the installed package.
-- Avoid recreating official component styles with custom CSS.
-- Keep custom SCSS minimal.
-- Provide previews at 1440px, 1280px, 1024px, 768px and 375px.
-- Allow me to switch between the three design alternatives in the browser.
-- Ensure the designs can be captured and imported into Figma.
-
-Do not modify existing shared components, APIs, authentication, RBAC, quality configurations or deployment pipelines.
-
-Review the existing uncommitted changes and identify which are experimental design changes. Do not delete or revert any existing work without my approval.
-
-This phase is for UX design approval only. Production implementation will be assigned to developers separately.
+Do not modify the production application or existing shared components.
