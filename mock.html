@@ -1,18 +1,17 @@
-Fix the actual PR Check pipeline failure identified in useProfileImage.ts and landing.test.tsx.
+Optimize the execution time of our existing frontend PR Check pipeline, including both Vitest and SonarQube analysis, without increasing worker nodes, agent count or Azure DevOps parallel-job capacity.
 
-- Investigate why localStorage is undefined in the CI test environment.
-- Compare the local Node.js version, Vitest configuration, jsdom setup and test setup files against the pipeline environment using Node.js 26.x.
-- Investigate why CI runs 1,409 tests while local execution runs 1,266 tests.
-- Reproduce the failure using the same dependency versions, test command and PR merge revision as CI.
-- Fix browser storage initialization or test environment configuration at the appropriate shared level.
-- Ensure useProfileImage safely handles unavailable browser storage without changing existing profile image behavior.
-- Reuse existing test utilities instead of adding duplicate mocks to individual test files.
-- Preserve Header, Sidebar, Cmd+R integration, authentication, RBAC and existing functionality.
-- Do not skip tests, reduce coverage thresholds, suppress errors or modify quality gates.
-- Do not modify chart dimensions to address unrelated warnings.
+- Inspect current execution times for dependency installation, quality checks, unit tests, coverage generation, SonarQube preparation, analysis and quality gate waiting.
+- Optimize Vitest parallel execution within the existing agent's CPU and memory capacity.
+- Identify and eliminate duplicate unit test execution.
+- Review npm dependency caching and SonarQube analyzer caching.
+- Review SonarQube scanner memory allocation and supported incremental analysis capabilities.
+- Identify unnecessary files being scanned without excluding valid application source code.
+- Reuse existing coverage reports where they match the analyzed revision.
+- Review whether quality gate waiting introduces unnecessary delay while preserving enforcement.
+- Preserve all tests, coverage thresholds, code smells, security findings and quality rules.
+- Preserve existing branch and PR report mapping.
+- Do not increase worker nodes, introduce additional agents, use matrix jobs or add test sharding.
+- Do not add SonarQube back to deployment pipelines.
+- Do not modify shared enterprise pipeline templates without approval.
 
-Run the same npm run test:coverage command used in the PR Check pipeline and verify coverage/lcov.info is generated.
-
-Report the root cause, modified files, total tests executed, failed tests and coverage results.
-
-Do not commit or push automatically.
+Provide a read-only assessment with current bottlenecks, recommended optimizations and expected performance improvements before making changes.
