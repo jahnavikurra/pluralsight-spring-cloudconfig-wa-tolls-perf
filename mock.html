@@ -1,21 +1,38 @@
-Perform a repository-wide UX and reusable component architecture assessment for our IDP application using the installed Cmd+R v1.0.0 design system.
+Act as a senior enterprise UX designer specializing in internal developer portals and the official Cmd+R design system.
 
-Our objective is consistent UX, clean React code, reusable components and minimal duplicate SCSS across all pages.
+I want to redesign the existing My Team screen for UX review and Figma handoff, not implement production application changes yet.
 
-- Inspect the official Cmd+R package, component styles, markup, semantic tokens and mixins.
-- Inventory our existing shared React components.
-- Identify which existing components can directly adopt official Cmd+R styles.
-- Identify duplicate buttons, cards, inputs, tables, tabs, filters, badges, page headers and other UI patterns across the repository.
-- Recommend reusable React wrappers where appropriate.
-- Identify hardcoded colors, duplicated styling, unnecessary page-specific SCSS and inconsistent UX patterns.
-- Recommend shared dashboard components for metric cards, filter bars, charts and tables.
-- Reuse existing components rather than creating duplicate component libraries.
-- Follow official Cmd+R documentation, React best practices, accessibility and responsive design.
-- Preserve existing functionality, navigation, authentication, RBAC and APIs.
-- Preserve existing approved branding and orange accents.
-- Do not introduce Tailwind utilities or hardcoded colors.
-- Ensure components are testable and compatible with existing PR quality gates.
+**Design requirements:**
 
-Provide a component inventory, Cmd+R mapping, duplication findings and phased migration plan.
+- Inspect the existing My Team screen and understand all its data, sections, actions and functionality.
+- Review the official Cmd+R documentation and installed @nfcu/cmdr-core v1.0.0 package.
+- Use actual official components, semantic colors, typography, spacing, grid layouts, icons and interaction patterns.
+- Do not simply recolor the existing page.
+- Improve visual hierarchy, information density, card alignment, readability and usability.
+- Retain the existing approved Header, Sidebar, logos and orange accents.
+- Do not introduce additional data or functionality that does not exist on the current page.
 
-Perform a read-only assessment. Do not modify files yet.
+**Design alternatives:**
+
+Create three distinct UX alternatives:
+
+1. Clean enterprise dashboard.
+2. Compact, information-rich dashboard.
+3. Modern card-based dashboard.
+
+**Preview requirements:**
+
+- Create an isolated local design preview using realistic synthetic data.
+- Do not modify the existing production My Team page.
+- Reuse official Cmd+R component styles directly from the installed package.
+- Avoid recreating official component styles with custom CSS.
+- Keep custom SCSS minimal.
+- Provide previews at 1440px, 1280px, 1024px, 768px and 375px.
+- Allow me to switch between the three design alternatives in the browser.
+- Ensure the designs can be captured and imported into Figma.
+
+Do not modify existing shared components, APIs, authentication, RBAC, quality configurations or deployment pipelines.
+
+Review the existing uncommitted changes and identify which are experimental design changes. Do not delete or revert any existing work without my approval.
+
+This phase is for UX design approval only. Production implementation will be assigned to developers separately.
