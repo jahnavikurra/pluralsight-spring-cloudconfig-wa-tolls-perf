@@ -1,25 +1,9 @@
-The current My Team UX preview will be used as the visual reference for developer implementation.
+Verify whether the new isolated My Team preview directly imports and consumes official component SCSS, markup, classes, tokens and mixins from the installed @nfcu/cmdr-core v1.0.0 TGZ package.
 
-Preserve the current Figma arrangement, spacing, alignment and Cmd+R styling.
+Show the actual import statements and corresponding HTML component usage for Section, Grid, Card, Table and Button.
 
-Prepare a developer handoff document based on the actual IDP repository and installed Cmd+R v1.0.0 package.
+Identify any official component that has been recreated using custom SCSS instead of consuming the installed package.
 
-- Identify every official Cmd+R component used in the preview, including its supported import path and markup.
-- Identify existing IDP shared React components that can be reused.
-- Identify which existing shared components require Cmd+R migration.
-- Identify missing components that require reusable React wrappers.
-- Check the existing icon library before creating custom icons.
-- Identify which custom SCSS can be eliminated by using official components or mixins.
-- Specify exactly where developers should add each component and its SCSS.
-- Separate reusable dashboard styles from My Team-specific layout styles.
-- Restore existing information icons, tooltips and About this data information.
-- Document all intentional deviations from official Cmd+R documentation.
-- Provide responsive specifications, accessibility requirements and test acceptance criteria.
+Treat this as a completely new page following official Cmd+R documentation, with Figma as the reference for spacing and arrangement.
 
-All new implementation must follow official Cmd+R standards. Existing untouched legacy code is allowed until separately refactored.
-
-Do not copy prototype HTML or figma.scss directly into production code. Do not create duplicate components or introduce hardcoded colors.
-
-Update HANDOFF.md with the complete implementation guidance.
-
-Do not modify the production application yet.
+Do not modify any files. I only want to verify direct package usage.
