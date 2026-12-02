@@ -1,17 +1,24 @@
-Optimize the execution time of our existing frontend PR Check pipeline, including both Vitest and SonarQube analysis, without increasing worker nodes, agent count or Azure DevOps parallel-job capacity.
+Proceed with Phase 1 of PR Policy Check pipeline performance optimization based on your assessment.
 
-- Inspect current execution times for dependency installation, quality checks, unit tests, coverage generation, SonarQube preparation, analysis and quality gate waiting.
-- Optimize Vitest parallel execution within the existing agent's CPU and memory capacity.
-- Identify and eliminate duplicate unit test execution.
-- Review npm dependency caching and SonarQube analyzer caching.
-- Review SonarQube scanner memory allocation and supported incremental analysis capabilities.
-- Identify unnecessary files being scanned without excluding valid application source code.
-- Reuse existing coverage reports where they match the analyzed revision.
-- Review whether quality gate waiting introduces unnecessary delay while preserving enforcement.
-- Preserve all tests, coverage thresholds, code smells, security findings and quality rules.
-- Preserve existing branch and PR report mapping.
-- Do not increase worker nodes, introduce additional agents, use matrix jobs or add test sharding.
-- Do not add SonarQube back to deployment pipelines.
-- Do not modify shared enterprise pipeline templates without approval.
+- Implement npm download caching with proper package-lock.json-based cache invalidation.
+- Benchmark Vitest parallel execution with 4, 8 and 12 workers based on available agent CPU and memory.
+- Select the fastest stable worker configuration.
+- Verify independent quality checks and SonarQube jobs execute concurrently.
+- Eliminate duplicate test execution if any exists.
+- Optimize SonarQube scanner and analyzer caching where supported.
+- Evaluate whether additional Azure DevOps agents, test sharding or increased SonarQube Compute Engine workers would further reduce execution time. There is no restriction on recommending additional workers.
 
-Provide a read-only assessment with current bottlenecks, recommended optimizations and expected performance improvements before making changes.
+Preserve all existing:
+- Unit tests and test isolation.
+- Code coverage requirements.
+- ESLint, Stylelint and TypeScript validations.
+- SonarQube quality gate enforcement.
+- Branch and PR report mapping.
+- Pipeline triggers.
+- Separation of PR validation and deployment pipelines.
+
+Do not modify shared enterprise templates or SonarQube server settings without approval.
+
+Report changed files, benchmark results, before-and-after execution timings and any infrastructure recommendations.
+
+Do not commit or push automatically.
