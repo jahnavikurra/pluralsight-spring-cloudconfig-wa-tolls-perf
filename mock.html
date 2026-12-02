@@ -1,15 +1,46 @@
-Prepare a standalone Figma Make design reference for the approved My Team UX preview.
+Update the existing isolated My Team UX preview using the attached three Figma designs as the approved visual reference.
 
-Include:
-- Approved screen layout and component hierarchy.
-- Verified Cmd+R semantic colors, typography, spacing and border styles permitted for sharing.
-- Component dimensions and responsive layout specifications.
-- Overview, Azure DevOps and GitHub tabs.
-- Synthetic mock data and interaction requirements.
-- Component mapping to the existing IDP shared React components.
+The Figma designs are the source of truth for layout, spacing, alignment, information hierarchy, card placement and arrangement. The official Cmd+R v1.0.0 documentation and installed @nfcu/cmdr-core package are the source of truth for component styling.
 
-Generate a concise Markdown design specification and standalone visual reference code compatible with Figma Make.
+Do not generate additional design alternatives or redesign the screens independently.
 
-Do not include internal APIs, authentication logic, credentials, production data or proprietary package source code.
+**Overview tab**
+- Follow the Figma page heading, subtitle, underline tabs and compact identity strip.
+- Display four KPI cards in one responsive row with icons, labels and values.
+- Arrange Access Footprint and Top Affiliations side by side.
+- Retain the donut chart and compact horizontal bar chart arrangement.
 
-Do not modify the existing IDP application.
+**Azure DevOps tab**
+- Display three equal-width KPI cards.
+- Arrange Access by Department, Projects and Groups by Membership Rows in three aligned cards.
+- Use compact donut and horizontal bar charts as shown in Figma.
+- Place Detailed Access below the charts as a full-width table.
+- Retain all existing columns, search and Export CSV functionality.
+- Use neutral table headings instead of heavy navy backgrounds, following the official documented table style.
+
+**GitHub tab**
+- Display two equal-width KPI cards.
+- Arrange Teams per Organization and Organizations & Teams side by side.
+- Retain horizontal bars, organization search, expandable organization rows and team labels.
+
+**Styling requirements**
+- Match Figma spacing, padding, alignment, proportions and information density as closely as possible using documented Cmd+R tokens and layout patterns.
+- Use official Cmd+R components wherever available.
+- Reuse existing shared React components and verified semantic tokens.
+- Use consistent card borders, border radius, elevation and typography.
+- Avoid excessive shadows, dark section headers, oversized buttons and unnecessary whitespace.
+- Keep custom SCSS minimal and reusable.
+- Do not introduce hardcoded colors, new Tailwind utilities or duplicate component styles.
+- Preserve the existing approved IDP Header, Sidebar, logos and orange accents.
+
+**Responsive requirements**
+- Utilize the available content width without unnecessary maximum-width restrictions.
+- Maintain the Figma arrangement at desktop resolutions.
+- Adapt card grids naturally on laptop, tablet and mobile.
+- Avoid horizontal page overflow, clipped text and unnecessary nested scrollbars.
+
+Update only the isolated UX preview running on port 4100 using synthetic mock data.
+
+Do not modify the production My Team page, shared application components, APIs, authentication, RBAC or pipeline configuration.
+
+Provide standalone browser URLs for all three tabs and report any Figma styling that conflicts with official Cmd+R documentation.
