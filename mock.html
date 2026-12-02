@@ -1,24 +1,21 @@
-Proceed with Phase 1 of PR Policy Check pipeline performance optimization based on your assessment.
+Perform a repository-wide UX and reusable component architecture assessment for our IDP application using the installed Cmd+R v1.0.0 design system.
 
-- Implement npm download caching with proper package-lock.json-based cache invalidation.
-- Benchmark Vitest parallel execution with 4, 8 and 12 workers based on available agent CPU and memory.
-- Select the fastest stable worker configuration.
-- Verify independent quality checks and SonarQube jobs execute concurrently.
-- Eliminate duplicate test execution if any exists.
-- Optimize SonarQube scanner and analyzer caching where supported.
-- Evaluate whether additional Azure DevOps agents, test sharding or increased SonarQube Compute Engine workers would further reduce execution time. There is no restriction on recommending additional workers.
+Our objective is consistent UX, clean React code, reusable components and minimal duplicate SCSS across all pages.
 
-Preserve all existing:
-- Unit tests and test isolation.
-- Code coverage requirements.
-- ESLint, Stylelint and TypeScript validations.
-- SonarQube quality gate enforcement.
-- Branch and PR report mapping.
-- Pipeline triggers.
-- Separation of PR validation and deployment pipelines.
+- Inspect the official Cmd+R package, component styles, markup, semantic tokens and mixins.
+- Inventory our existing shared React components.
+- Identify which existing components can directly adopt official Cmd+R styles.
+- Identify duplicate buttons, cards, inputs, tables, tabs, filters, badges, page headers and other UI patterns across the repository.
+- Recommend reusable React wrappers where appropriate.
+- Identify hardcoded colors, duplicated styling, unnecessary page-specific SCSS and inconsistent UX patterns.
+- Recommend shared dashboard components for metric cards, filter bars, charts and tables.
+- Reuse existing components rather than creating duplicate component libraries.
+- Follow official Cmd+R documentation, React best practices, accessibility and responsive design.
+- Preserve existing functionality, navigation, authentication, RBAC and APIs.
+- Preserve existing approved branding and orange accents.
+- Do not introduce Tailwind utilities or hardcoded colors.
+- Ensure components are testable and compatible with existing PR quality gates.
 
-Do not modify shared enterprise templates or SonarQube server settings without approval.
+Provide a component inventory, Cmd+R mapping, duplication findings and phased migration plan.
 
-Report changed files, benchmark results, before-and-after execution timings and any infrastructure recommendations.
-
-Do not commit or push automatically.
+Perform a read-only assessment. Do not modify files yet.
