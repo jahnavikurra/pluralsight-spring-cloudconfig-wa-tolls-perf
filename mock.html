@@ -1,21 +1,13 @@
-Finalize the My Teams UX prototype before exporting it to Figma Make.
+Create a single ZIP file containing the complete standalone Figma Make-compatible My Teams prototype.
 
-Treat this as a new page built according to official Cmd+R v1.0.0 documentation.
+Include App.tsx, all six my-team React component files, my-team.css, synthetic mock data, required configuration and package.json.
 
-- Continue consuming Section, Grid, Card, Table and Button directly from the installed @nfcu/cmdr-core TGZ package.
-- Replace handwritten styles with official Cmd+R mixins wherever available, including cmdr-heading-4, cmdr-heading-6, cmdr-focus-visible and cmdr-visually-hidden.
-- Use the official table caption markup.
-- Prefer official component defaults and documented variants over unnecessary SCSS overrides.
-- Review all 53 custom fm-* classes and remove unnecessary or duplicated styles.
-- Retain custom styles only where Cmd+R has no equivalent or where necessary to preserve the approved Figma arrangement.
-- Preserve the current layout, spacing, card alignment, charts, tabs, branding and responsive behavior.
-- Do not redesign the page.
-- Document any remaining deviations in HANDOFF.md.
+Preserve the directory structure and relative imports.
 
-After completing the cleanup, prepare a separate self-contained prototype compatible with Figma Make, using only approved shareable styling and synthetic mock data.
+Exclude node_modules, dist, .git, credentials, environment files, internal Cmd+R TGZ, proprietary assets and production application code.
 
-Provide the exact files and steps required to transfer it into my existing Figma Make project.
+Verify that all required dependencies and source files are included.
 
-Do not export the internal TGZ package or proprietary source files without approval.
+Name the file MyTeam-Figma-Prototype.zip and provide its exact local path.
 
-Do not modify the production IDP application, quality rules or pipelines.
+Do not modify the production repository.
