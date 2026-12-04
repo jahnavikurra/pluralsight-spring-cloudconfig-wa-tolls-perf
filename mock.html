@@ -1,47 +1,65 @@
-Enhance the existing Developer Hub homepage by adding Alex as a conversational AI search and navigation assistant in a collapsible right-side panel.
+### Mandatory Cmd+R SCSS and styling standards
 
-Use the current homepage code and design as the baseline. Do not regenerate or redesign the homepage.
+Before implementing the homepage enhancement, review the official Cmd+R SCSS documentation and installed @nfcu/cmdr-core v1.0.0 TGZ package.
 
-**Alex assistant design**
+Treat the official documentation as the source of truth for all styling decisions.
 
-- Reuse the existing right-side Insights panel area for Alex when opened.
-- Connect the existing welcome banner AI search field to Alex.
-- When a user submits a question, automatically open Alex on the right and display the conversation.
-- Include an Alex avatar, title, subtitle "Your IDP assistant", chat history, new conversation, minimize and close icons.
-- Include Chat and Actions tabs.
-- Add user message bubbles, assistant responses, suggested follow-up questions and clickable navigation cards.
-- Keep the message input fixed at the bottom of the assistant panel.
-- Provide independent scrolling for the conversation.
+**1. SCSS architecture**
 
-**Demonstrate these interactions using mock responses**
+- Follow the official Cmd+R SCSS file structure, naming conventions, import patterns and stylesheet organization.
+- Review our existing SCSS architecture before adding or modifying files.
+- Follow documented Sass module usage, including @use and @forward where applicable.
+- Import official component styles through supported package paths.
+- Avoid duplicate component imports and CSS generation.
+- Do not introduce a parallel styling architecture.
 
-- How do I create an ADO team?
-- How do I create a GitHub repository?
-- How do I debug a pipeline?
-- Where can I find my team metrics?
-- How do I request access?
+**2. Design tokens**
 
-Alex should understand the user intent, ask follow-up questions when needed, provide guidance and recommend the relevant IDP screen.
+- Use official semantic tokens for colors, typography, spacing, borders, border radius, elevation and component states.
+- Do not introduce hardcoded HEX, RGB or HSL colors.
+- Do not create duplicate design tokens.
+- Do not override official Cmd+R variables unnecessarily.
+- Verify every token against the installed package and documentation.
 
-Include primary navigation actions and an Open in new tab option.
+**3. Official components and mixins**
 
-**Layout and behavior**
+- Consume official Cmd+R components directly from the installed TGZ wherever available.
+- Follow documented component markup, classes, variants and modifiers.
+- Use official typography, responsive, focus, accessibility and layout mixins wherever available.
+- Do not manually recreate styles already provided by Cmd+R.
+- Reuse existing shared React components that follow these standards.
 
-- Preserve the existing homepage, welcome banner, contributions, performance metrics, SDLC journey and all other dashboard content.
-- Preserve the existing Header, Sidebar, branding, navigation, typography, colors and orange accents.
-- On desktop, dock Alex on the right and allow the dashboard to adapt responsively.
-- On smaller laptops and mobile screens, use an overlay panel to avoid excessively compressing the dashboard.
-- Do not remove or hide existing dashboard data.
-- When Alex closes, restore the original shortcuts, announcements and Insights panel.
-- Preserve the conversation when Alex is minimized or when navigating between prototype screens.
-- Avoid horizontal overflow and unnecessary nested scrollbars.
+**4. Custom SCSS**
 
-**Design standards**
+- Add custom SCSS only when Cmd+R does not provide the required component or layout.
+- Keep reusable component styles in the appropriate shared stylesheet.
+- Keep homepage-specific SCSS limited to genuinely unique layout requirements.
+- Follow existing idp-* naming conventions where required by repository quality rules.
+- Avoid unnecessary nesting, excessive selector specificity, !important, inline static styling and new Tailwind utilities.
+- Do not create large page-specific SCSS files containing duplicated component styles.
+- Document any necessary deviation from official Cmd+R standards.
 
-- Follow the existing Cmd+R-aligned visual styling, spacing and reusable design primitives.
-- Keep the interface clean and consistent with the current enterprise Developer Hub.
-- Reuse existing components wherever possible.
-- Use synthetic data and mock AI responses only.
-- Do not integrate real APIs, authentication or backend services.
+**5. Legacy code policy**
 
-Modify only the Alex assistant feature and the necessary layout integration. Keep all unrelated pages and existing functionality unchanged.
+- All new homepage UI and styling must follow official Cmd+R standards.
+- Existing untouched legacy code is permitted until separately refactored.
+- Remove obsolete homepage styles only after verifying they are no longer referenced.
+- Do not refactor unrelated pages or change existing functionality.
+- Do not weaken ESLint, Stylelint or PR quality validations.
+
+**6. Compliance verification**
+
+Provide a final report containing:
+
+- Official Cmd+R documentation sections followed.
+- Actual component and SCSS import paths.
+- Semantic tokens and mixins used.
+- Existing shared components reused.
+- New reusable components created and justification.
+- Custom SCSS added and justification for each customization.
+- Legacy styles removed.
+- Any remaining deviations from Cmd+R documentation.
+
+Do not claim Cmd+R compliance based only on visual appearance. Verify actual package consumption and documented SCSS practices.
+
+Apply these requirements to the isolated homepage preview first. Do not modify the production application until the UX is approved.
