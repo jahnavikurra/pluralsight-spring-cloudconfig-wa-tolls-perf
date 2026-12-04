@@ -1,65 +1,46 @@
-### Mandatory Cmd+R SCSS and styling standards
+The current homepage preview has deviated significantly from the existing production homepage design. This is not the intended outcome.
 
-Before implementing the homepage enhancement, review the official Cmd+R SCSS documentation and installed @nfcu/cmdr-core v1.0.0 TGZ package.
+We are performing a design-preserving Cmd+R migration, not a complete UX redesign.
 
-Treat the official documentation as the source of truth for all styling decisions.
+Use the existing functional Landing.tsx and the original production homepage screenshot as the visual and functional baseline.
 
-**1. SCSS architecture**
+### Restore the original design
 
-- Follow the official Cmd+R SCSS file structure, naming conventions, import patterns and stylesheet organization.
-- Review our existing SCSS architecture before adding or modifying files.
-- Follow documented Sass module usage, including @use and @forward where applicable.
-- Import official component styles through supported package paths.
-- Avoid duplicate component imports and CSS generation.
-- Do not introduce a parallel styling architecture.
+- Restore the original Sidebar navigation, hierarchy, icons and orange active state.
+- Reuse the approved shared Header and Sidebar without modifying their design.
+- Preserve the original welcome banner dimensions, arrangement, greeting, assistant text and Alex illustration.
+- Preserve the original compact AI search field.
+- Restore the original compact, rounded quick action links. Do not replace them with uppercase rectangular buttons.
+- Preserve the original compact metric cards, icon placement, information hierarchy and data arrangement.
+- Preserve the existing Developer Journey and all SDLC phases.
+- Preserve the original Insights panel and its sections.
+- Maintain the original information density and content width.
+- Do not introduce excessive padding, card heights, shadows or unnecessary whitespace.
+- Do not change existing navigation items, labels, icons or functionality.
 
-**2. Design tokens**
+### Cmd+R integration
 
-- Use official semantic tokens for colors, typography, spacing, borders, border radius, elevation and component states.
-- Do not introduce hardcoded HEX, RGB or HSL colors.
-- Do not create duplicate design tokens.
-- Do not override official Cmd+R variables unnecessarily.
-- Verify every token against the installed package and documentation.
+- Continue consuming official components directly from the installed @nfcu/cmdr-core v1.0.0 TGZ.
+- Follow official Cmd+R SCSS documentation.
+- Use verified semantic tokens, typography, spacing, utilities and mixins.
+- Select documented component variants that best match the existing design.
+- Do not force an official component into the design if it is intended for a different purpose.
+- Where an official component cannot preserve the original UX, report the conflict and propose a minimal, documented, token-based solution.
+- Reuse existing shared React components.
+- Avoid unnecessary custom SCSS, duplicate components and hardcoded colors.
+- Audit previously added SCSS files before adding more styles.
 
-**3. Official components and mixins**
+### Regression prevention
 
-- Consume official Cmd+R components directly from the installed TGZ wherever available.
-- Follow documented component markup, classes, variants and modifiers.
-- Use official typography, responsive, focus, accessibility and layout mixins wherever available.
-- Do not manually recreate styles already provided by Cmd+R.
-- Reuse existing shared React components that follow these standards.
+- Compare the original homepage and enhanced preview side by side at the same viewport sizes.
+- Verify component dimensions, spacing, alignment, typography and navigation.
+- Preserve existing functionality, APIs, authentication and RBAC.
+- Do not modify global styles or unrelated shared components.
+- Do not modify deployment pipelines or environment configuration.
+- Preserve unrelated developer changes.
 
-**4. Custom SCSS**
+Update only the current homepage preview at this stage. Do not integrate it into Landing.tsx until the visual design is approved.
 
-- Add custom SCSS only when Cmd+R does not provide the required component or layout.
-- Keep reusable component styles in the appropriate shared stylesheet.
-- Keep homepage-specific SCSS limited to genuinely unique layout requirements.
-- Follow existing idp-* naming conventions where required by repository quality rules.
-- Avoid unnecessary nesting, excessive selector specificity, !important, inline static styling and new Tailwind utilities.
-- Do not create large page-specific SCSS files containing duplicated component styles.
-- Document any necessary deviation from official Cmd+R standards.
+Report all unavoidable visual differences caused by official Cmd+R requirements.
 
-**5. Legacy code policy**
-
-- All new homepage UI and styling must follow official Cmd+R standards.
-- Existing untouched legacy code is permitted until separately refactored.
-- Remove obsolete homepage styles only after verifying they are no longer referenced.
-- Do not refactor unrelated pages or change existing functionality.
-- Do not weaken ESLint, Stylelint or PR quality validations.
-
-**6. Compliance verification**
-
-Provide a final report containing:
-
-- Official Cmd+R documentation sections followed.
-- Actual component and SCSS import paths.
-- Semantic tokens and mixins used.
-- Existing shared components reused.
-- New reusable components created and justification.
-- Custom SCSS added and justification for each customization.
-- Legacy styles removed.
-- Any remaining deviations from Cmd+R documentation.
-
-Do not claim Cmd+R compliance based only on visual appearance. Verify actual package consumption and documented SCSS practices.
-
-Apply these requirements to the isolated homepage preview first. Do not modify the production application until the UX is approved.
+Do not commit or push.
