@@ -1,15 +1,16 @@
-Follow the official Cmd+R typography documentation first, without retaining legacy font-size exceptions.
+Before proceeding to Phase 2 color migration, verify and finalize the current typography changes.
 
-- Use the official font family, font sizes, font weights and line heights from the installed TGZ.
-- Replace existing 9–12px text with the appropriate official typography tokens, including 14px where applicable.
-- Allow natural text wrapping and minor height adjustments.
-- Preserve the existing homepage layout, card arrangement, navigation and component placement.
-- Do not redesign components or introduce unnecessary spacing.
-- Reuse existing SCSS files and official typography classes and mixins.
-- Do not add unnecessary SCSS files or hardcoded font sizes.
-- Scope the changes to the existing homepage without affecting other pages.
-- Do not change colors, buttons, cards, Header or Sidebar during this phase.
+- Confirm that all typography changes are scoped exclusively to the existing homepage.
+- Review the newly added rules in _typography.scss and determine whether any can be replaced with official Cmd+R typography classes or mixins directly.
+- Avoid unnecessary utility-class overrides and duplicate typography declarations.
+- Verify that official font-face and typography imports are not duplicated elsewhere in the repository.
+- Confirm that other pages are unaffected by the typography changes.
+- Compare the original and updated homepage at identical viewport sizes.
+- Determine whether the 375px content overflow existed before the typography migration. If introduced by this change, fix it with minimal scoped styling.
+- Investigate the deleted My Team page separately. Do not restore or discard unrelated work without approval.
 
-Show the updated homepage in the browser and provide a before-and-after comparison at the same screen resolution.
+Preserve official Cmd+R typography standards, existing homepage arrangement and all functionality.
 
-Stop after typography migration for visual approval. We will decide whether any adjustments are necessary after reviewing the result.
+Do not change colors, spacing, components, global styles, pipelines or quality rules yet.
+
+Provide the verification results and browser preview for approval.
