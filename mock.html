@@ -1,46 +1,102 @@
-The current homepage preview has deviated significantly from the existing production homepage design. This is not the intended outcome.
+# Phase 1 — Cmd+R Typography and Color Migration
 
-We are performing a design-preserving Cmd+R migration, not a complete UX redesign.
+Update the existing IDP homepage using the installed `@nfcu/cmdr-core` v1.0.0 TGZ package and official Cmd+R documentation at https://cmdr.nfcu.net/.
 
-Use the existing functional Landing.tsx and the original production homepage screenshot as the visual and functional baseline.
+This phase is strictly limited to typography and color migration. Do not redesign the homepage or change its layout.
 
-### Restore the original design
+## 1. Inspect the existing implementation
 
-- Restore the original Sidebar navigation, hierarchy, icons and orange active state.
-- Reuse the approved shared Header and Sidebar without modifying their design.
-- Preserve the original welcome banner dimensions, arrangement, greeting, assistant text and Alex illustration.
-- Preserve the original compact AI search field.
-- Restore the original compact, rounded quick action links. Do not replace them with uppercase rectangular buttons.
-- Preserve the original compact metric cards, icon placement, information hierarchy and data arrangement.
-- Preserve the existing Developer Journey and all SDLC phases.
-- Preserve the original Insights panel and its sections.
-- Maintain the original information density and content width.
-- Do not introduce excessive padding, card heights, shadows or unnecessary whitespace.
-- Do not change existing navigation items, labels, icons or functionality.
+- Use the existing `Landing.tsx` and its associated components and SCSS files.
+- Inspect the current Cmd+R integration, global token mappings and stylesheet import hierarchy.
+- Review the official Cmd+R typography, color token and SCSS documentation.
+- Identify all hardcoded colors, font families, font sizes, font weights and line heights used by the homepage.
+- Identify existing application tokens that are already mapped to Cmd+R.
+- Verify actual token names and supported mixins from the installed package before making changes.
 
-### Cmd+R integration
+## 2. Migrate colors
 
-- Continue consuming official components directly from the installed @nfcu/cmdr-core v1.0.0 TGZ.
-- Follow official Cmd+R SCSS documentation.
-- Use verified semantic tokens, typography, spacing, utilities and mixins.
-- Select documented component variants that best match the existing design.
-- Do not force an official component into the design if it is intended for a different purpose.
-- Where an official component cannot preserve the original UX, report the conflict and propose a minimal, documented, token-based solution.
-- Reuse existing shared React components.
-- Avoid unnecessary custom SCSS, duplicate components and hardcoded colors.
-- Audit previously added SCSS files before adding more styles.
+- Replace hardcoded HEX, RGB, RGBA and HSL color declarations in the homepage scope with appropriate official Cmd+R semantic tokens.
+- Replace existing custom color variables with official Cmd+R semantic tokens wherever an appropriate mapping exists.
+- Follow the recommended colors from Cmd+R documentation instead of trying to match the exact existing HEX values.
+- Use the appropriate documented tokens for backgrounds, surfaces, headings, body text, secondary text, borders, links, icons and interaction states.
+- Use official semantic status colors for success, warning, error and informational indicators.
+- Preserve the existing navy and orange branding concept while using official Cmd+R color values.
+- Do not convert all icons to a single color unnecessarily.
+- Do not introduce duplicate tokens or use primitive palette values where semantic tokens are available.
+- Do not modify colors embedded in approved logos, illustrations or image assets.
 
-### Regression prevention
+## 3. Migrate typography
 
-- Compare the original homepage and enhanced preview side by side at the same viewport sizes.
-- Verify component dimensions, spacing, alignment, typography and navigation.
-- Preserve existing functionality, APIs, authentication and RBAC.
-- Do not modify global styles or unrelated shared components.
-- Do not modify deployment pipelines or environment configuration.
-- Preserve unrelated developer changes.
+- Use the official Cmd+R font family and typography standards.
+- Replace hardcoded font sizes, font weights and line heights with documented typography tokens, classes or SCSS mixins.
+- Follow the official typography hierarchy for page headings, section headings, metric values, card labels, descriptions and navigation text.
+- Reuse existing Cmd+R font imports and typography integration.
+- Do not import the same font or stylesheet multiple times.
+- Scope typography changes to the homepage so untouched legacy pages are not affected.
+- Maintain readability and prevent unexpected wrapping or overflow.
 
-Update only the current homepage preview at this stage. Do not integrate it into Landing.tsx until the visual design is approved.
+## 4. Follow official SCSS standards
 
-Report all unavoidable visual differences caused by official Cmd+R requirements.
+- Follow Cmd+R documented SCSS naming, module imports, token usage and mixin conventions.
+- Reuse existing SCSS files and token mappings wherever possible.
+- Do not automatically create a new homepage SCSS file.
+- Replace handwritten typography and color declarations with official equivalents.
+- Remove redundant declarations only after verifying their usage.
+- Do not introduce unnecessary overrides, duplicate styles, excessive nesting, `!important` or inline static styles.
+- Follow existing repository Stylelint and ESLint standards.
 
-Do not commit or push.
+## 5. Preserve the existing design
+
+Do not change:
+
+- Homepage layout or component arrangement.
+- Card dimensions, padding, margins or grid structure.
+- Welcome banner dimensions and Alex illustration.
+- Existing search field and quick action link design.
+- My Team Contributions and Team Performance arrangement.
+- Developer Journey and SDLC phases.
+- Insights panel.
+- Header and Sidebar layout.
+- Existing navigation, icons or branding assets.
+- Existing data, functionality, APIs, authentication or RBAC.
+
+Do not migrate cards, buttons, tables or other components in this phase.
+
+## 6. Protect existing pages
+
+- Update the existing homepage files rather than creating another homepage or preview route.
+- Scope all changes to the homepage.
+- Do not modify shared or global token values if doing so would affect unrelated pages.
+- If a shared or global change is necessary, report its impact and request approval before implementing it.
+- Preserve untouched legacy code until the corresponding pages are migrated separately.
+- Do not modify deployment pipelines, environment variables or quality rules.
+- Preserve all unrelated uncommitted changes.
+
+## 7. Validation
+
+- Compare before-and-after screenshots at identical viewport sizes.
+- Verify that only typography and colors have changed.
+- Check for text wrapping, overflow and alignment regressions caused by typography changes.
+- Verify that other pages remain visually and functionally unchanged.
+- Run relevant TypeScript, ESLint, Stylelint and unit tests.
+- Verify the production build.
+
+## 8. Final report
+
+Provide a mapping table containing:
+
+- Existing color or typography declaration.
+- Official Cmd+R replacement token, class or mixin.
+- Applicable documentation reference.
+- Modified file path.
+- Reason for the mapping.
+
+Also report:
+
+- Existing SCSS files reused.
+- Redundant declarations removed.
+- Remaining hardcoded colors or typography values and their justification.
+- Any documentation requirements that could not be verified.
+- Regression and validation results.
+
+If official documentation is inaccessible, inspect the installed TG
