@@ -1,40 +1,7 @@
-Proceed with Phase 2 — Official Cmd+R color migration for the existing homepage.
+Complete Phase 3 using official Cmd+R spacing tokens wherever possible instead of calculated legacy values.
 
-Review the official Cmd+R color and Design Tokens documentation and the installed @nfcu/cmdr-core v1.0.0 TGZ package.
+Also investigate and fix the My Teams page access issue. Compare the implementation with the working develop or production branch. Verify page existence, imports, routing, sidebar navigation, authentication, RBAC, API integrations and permissions.
 
-- Replace existing hardcoded UI colors with verified official Cmd+R semantic tokens.
-- Follow documented color usage rather than matching existing HEX values.
-- Migrate background, surface, text, border, link and status colors.
-- Preserve meaningful icon color distinctions.
-- Maintain the existing navy branding and orange accents.
-- Verify color contrast and readability.
-- Reuse existing SCSS files and semantic token mappings.
-- Do not introduce unnecessary SCSS files, duplicate tokens or hardcoded colors.
+Restore existing My Teams functionality without bypassing authorization or changing access policies. Resolve the two related TypeScript errors and update tests if required.
 
-**Strictly preserve all existing images and graphics:**
-
-- Alex robot illustration.
-- Welcome banner background artwork.
-- Navy Federal and Developer Hub logos.
-- Existing decorative SVGs.
-- Existing image assets and icon artwork.
-- Image dimensions, positioning, aspect ratios and appearance.
-
-Do not recolor, replace, resize, regenerate or modify any image, illustration or SVG artwork. Do not apply CSS filters to images.
-
-**Scope restrictions:**
-
-- Preserve Phase 1 typography changes.
-- Do not change layout, spacing, card dimensions or component structure.
-- Do not modify Header or Sidebar.
-- Scope color changes exclusively to the existing homepage.
-- Do not change global token values that affect other pages.
-- Do not change APIs, navigation, functionality, pipelines or quality rules.
-
-Provide a before-and-after browser comparison and a mapping of existing colors to official Cmd+R tokens.
-
-Report any colors that cannot be migrated without modifying existing artwork.
-
-Run targeted validation and stop after color migration for visual approval.
-
-Do not commit or push automatically.
+Preserve existing UI, Cmd+R changes and other application functionality. Run build, TypeScript, lint and relevant tests. Report the root cause, modified files and validation results. Do not commit automatically.
