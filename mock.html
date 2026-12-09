@@ -1,10 +1,1 @@
-Implement the fixes now in the current branch. Do not perform another read-only review.
-
-- Restore and track the My Teams route, preserving existing functionality and RBAC.
-- Fix spacing and status-color mappings using official Cmd+R semantic tokens.
-- Follow Cmd+R typography standards without breaking responsive layouts.
-- Replace legacy hardcoded colors where supported.
-- Fix mobile accessibility and whitespace issues.
-- Ensure all required source files and tests are tracked.
-
-Preserve shared components, navigation, APIs, and existing functionality. Do not introduce Tailwind or duplicate styles. Run validation after implementing the fixes. Do not commit, push, or deploy.
+Fix the remaining whitespace issues. Verify the four failing ADO pipeline wizard tests against origin/develop to determine whether they are pre-existing failures. Run only the affected tests, not the full suite. Review and stage all intended Phase 1–4 changes, excluding temporary files. Do not weaken tests, modify unrelated functionality, commit, push, or deploy.
