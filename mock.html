@@ -1,1 +1,14 @@
-Perform a final review of all Cmd+R Phase 1–4 changes against origin/develop. Verify shared components, semantic tokens, SCSS organization, responsiveness, navigation, RBAC, and existing functionality. Ensure no duplicate imports, hardcoded colors, global style conflicts, or weakened test validations. Confirm mobile navigation remains accessible. Identify any regressions separately from existing backend configuration issues. Provide findings without modifying code, committing, or deploying.
+Fix all Phase 1–4 review findings without undoing Cmd+R integration.
+
+- Restore and track the My Teams route, preserving origin/develop functionality, navigation and RBAC.
+- Fix inconsistent spacing using Cmd+R tokens.
+- Correct success, warning and error colors using verified semantic tokens.
+- Follow official Cmd+R typography while preserving responsive layouts.
+- Fix mobile menu accessibility.
+- Replace legacy hardcoded homepage colors where supported.
+- Include untracked required files and tests.
+- Revert unrelated logging changes and fix whitespace issues.
+
+Use existing shared components and SCSS standards. Do not introduce Tailwind, duplicate styles or hardcoded colors. Preserve existing functionality, APIs and layouts.
+
+Validate the intended Git changes, run the build, tests and responsive checks. Report remaining issues separately. Do not commit, push or deploy.
