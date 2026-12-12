@@ -1,12 +1,7 @@
-Complete Phase 0 of the repository health assessment before implementing any fixes.
+Finalize Phase 0. Inspect the five local develop commits and preserve all existing work. Establish the assessment baseline from the latest origin/develop containing Next.js 16.5.1 without resetting or force-pushing.
 
-1. Verify the current develop commit against origin/develop and confirm whether the Next.js security upgrade is included.
-2. Retrieve existing SonarQube metrics, quality gate, code smells, duplication, complexity, technical debt and security hotspots using authorized access.
-3. Verify SonarQube project keys across IDE, PR and deployment pipelines.
-4. Measure full repository coverage, including untested source files, using temporary configuration without modifying existing files.
-5. Regenerate Next.js types and verify actual TypeScript errors and component type-check coverage.
-6. Reassess dependency vulnerabilities and distinguish production from development dependencies.
-7. Review the reported authentication and RBAC risks against approved environment configurations without exposing secrets.
-8. Generate a prioritized remediation backlog with finding IDs, affected files, dependencies, acceptance criteria, effort and regression risk.
+Retrieve authorized SonarQube metrics, verify the six remaining production dependency advisories, and investigate production backend URLs pointing to non-production environments.
 
-Update the assessment report. Do not modify application code, dependencies, authentication, UI, routing, pipelines or tests. Do not install packages, commit or push. Clearly identify any checks that cannot be performed.
+Update the repository health report and prioritize the 20 backlog items by security impact, dependencies and regression risk.
+
+Do not modify application code, configuration, authentication, dependencies or pipelines. Do not commit or push. Report any remaining blockers.
