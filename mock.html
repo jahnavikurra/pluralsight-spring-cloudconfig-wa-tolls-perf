@@ -1,11 +1,9 @@
-Perform a detailed read-only authentication and authorization assessment of the IDP repository.
+Investigate an intermittent GitHub authentication issue: the UI shows GitHub already signed in, but GitHub pages or data do not load. Logging out and signing in again resolves the issue.
 
-Trace the complete Entra ID SSO, Auth.js, middleware, session, token, RBAC and backend API authorization flow.
+Review GitHub session callbacks, token expiration, session-cookie handling, cached credentials, token retrieval, refresh support and middleware checks.
 
-Inventory all 114 API route handlers and classify them as public, authenticated or role-restricted. Identify which handlers rely only on middleware and which enforce independent server-side authorization. Distinguish frontend protection from backend authorization.
+Verify whether the UI determines signed-in status solely from session existence without handling invalid access tokens. Trace GitHub API 401/403 responses and backend token forwarding.
 
-Verify fail-open behavior, environment configuration, tenant validation, redirect callbacks and duplicate authentication utilities.
+Identify the root cause with file and line references. Recommend proper session recovery and reauthentication without requiring full IDP logout.
 
-Provide evidence with file paths, severity, affected modules, recommended fixes and regression risks. Propose separate PBIs with measurable acceptance criteria and mandatory security standards for new APIs.
-
-Preserve existing SSO, RBAC, OBO token flow and functionality. Do not modify code, configuration or permissions.
+Preserve existing Entra SSO, GitHub authentication, RBAC and backend integrations. Do not modify code until the root cause is confirmed.
