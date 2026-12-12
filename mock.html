@@ -1,7 +1,11 @@
-Finalize Phase 0. Inspect the five local develop commits and preserve all existing work. Establish the assessment baseline from the latest origin/develop containing Next.js 16.5.1 without resetting or force-pushing.
+Perform a detailed read-only authentication and authorization assessment of the IDP repository.
 
-Retrieve authorized SonarQube metrics, verify the six remaining production dependency advisories, and investigate production backend URLs pointing to non-production environments.
+Trace the complete Entra ID SSO, Auth.js, middleware, session, token, RBAC and backend API authorization flow.
 
-Update the repository health report and prioritize the 20 backlog items by security impact, dependencies and regression risk.
+Inventory all 114 API route handlers and classify them as public, authenticated or role-restricted. Identify which handlers rely only on middleware and which enforce independent server-side authorization. Distinguish frontend protection from backend authorization.
 
-Do not modify application code, configuration, authentication, dependencies or pipelines. Do not commit or push. Report any remaining blockers.
+Verify fail-open behavior, environment configuration, tenant validation, redirect callbacks and duplicate authentication utilities.
+
+Provide evidence with file paths, severity, affected modules, recommended fixes and regression risks. Propose separate PBIs with measurable acceptance criteria and mandatory security standards for new APIs.
+
+Preserve existing SSO, RBAC, OBO token flow and functionality. Do not modify code, configuration or permissions.
