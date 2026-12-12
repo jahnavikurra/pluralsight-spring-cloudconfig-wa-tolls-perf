@@ -1,9 +1,40 @@
-Investigate an intermittent GitHub authentication issue: the UI shows GitHub already signed in, but GitHub pages or data do not load. Logging out and signing in again resolves the issue.
+Complete the IDP homepage refactoring as the reference implementation for our approved Next.js feature-based architecture and Cmd+R development standards.
 
-Review GitHub session callbacks, token expiration, session-cookie handling, cached credentials, token retrieval, refresh support and middleware checks.
+**Step 1 — Fix existing UI regressions**
 
-Verify whether the UI determines signed-in status solely from session existence without handling invalid access tokens. Trace GitHub API 401/403 responses and backend token forwarding.
+- Compare the current develop homepage against the working production implementation.
+- Fix the Alex submit button: restore its arrow icon, dimensions, padding, alignment, border radius, colors, hover, focus and disabled states.
+- Inspect computed styles and identify whether Cmd+R or global CSS overrides caused the regression.
+- Verify quick-action icons, metric cards, hero image placement and responsive behavior.
+- Preserve the existing design, images, content, component positioning and functionality.
 
-Identify the root cause with file and line references. Recommend proper session recovery and reauthentication without requiring full IDP logout.
+**Step 2 — Complete Next.js architectural refactoring**
 
-Preserve existing Entra SSO, GitHub authentication, RBAC and backend integrations. Do not modify code until the root cause is confirmed.
+- Follow the architecture recommended in docs/assessment/repository-health-report.md.
+- Move homepage-specific implementation from legacy src/pages/Landing.tsx into src/features/home/.
+- Keep App Router page.tsx as a lightweight route entry.
+- Separate Alex, team contributions, team performance, SDLC journey and insights into appropriately sized components.
+- Extract reusable hooks, constants, types and service logic where justified.
+- Reuse existing shared components before creating new ones.
+- Use Server and Client Components appropriately.
+- Preserve existing URLs, bookmarks, route protection and navigation. Do not remove legacy routes until their consumers are verified.
+
+**Step 3 — Complete Cmd+R and SCSS migration**
+
+- Follow the official installed Cmd+R documentation and semantic tokens.
+- Complete homepage colors, typography, spacing, buttons, cards and component styling.
+- Organize homepage-specific SCSS separately from shared component styles.
+- Avoid hardcoded colors, new Tailwind utilities, duplicate styles and unnecessary global overrides.
+- Do not change existing images or introduce a new visual design.
+
+**Step 4 — Validation**
+
+- Compare before-and-after screenshots at 1920, 1440, 1280, 1024, 768 and 375px using equivalent browser zoom and panel states.
+- Verify Alex submission, keyboard interaction, quick actions, navigation, insights panel and all dashboard metrics.
+- Preserve live API data, authentication, RBAC and existing backend integrations.
+- Run TypeScript, ESLint, Stylelint, Vitest, relevant Playwright tests, production build and existing PR quality checks.
+- Report new versus existing violations and verify other pages are unaffected.
+
+Implement incrementally on a dedicated feature branch from the latest origin/develop. Preserve existing local and stashed work. Do not change unrelated modules, dependencies, authentication architecture or pipelines.
+
+Provide the root cause of the Alex button issue, before-and-after folder structure, modified files and validation results. Do not commit or push automatically.
