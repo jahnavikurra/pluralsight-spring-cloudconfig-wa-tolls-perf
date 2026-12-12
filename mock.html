@@ -1,1 +1,35 @@
-Verify the staged files and current branch. Commit the intended Cmd+R Phase 1–4 changes and push only to the current feature branch. Exclude temporary files. Do not merge into develop or master.
+Act as a senior Next.js architect, enterprise application security engineer and code quality reviewer.
+
+Perform a comprehensive, read-only health and architecture assessment of the entire Developer Hub repository against official Next.js, React, TypeScript, OWASP, SonarQube and internal Cmd+R standards.
+
+Evaluate:
+
+1. Code smells, bugs, technical debt, cognitive complexity, dead code and duplications.
+2. Security vulnerabilities, dependencies, secrets, authentication, server-side RBAC, token handling and API security.
+3. Next.js App Router, layouts, route handlers, legacy routing, Server/Client Components, middleware/proxy, caching and error handling.
+4. Repository structure, folder organization, naming conventions, circular dependencies and separation of concerns.
+5. Shared components, duplicate UI, hooks, services, utilities and oversized components.
+6. Cmd+R compliance, SCSS architecture, semantic tokens, hardcoded styles, legacy Tailwind and responsive design.
+7. TypeScript strictness, any usage, suppressions and ESLint violations.
+8. Performance, bundle size, unnecessary renders, repeated API calls and lazy loading.
+9. Vitest, Playwright, test coverage and missing functional or security scenarios.
+10. Azure DevOps pipelines, PR policies, SonarQube integration, Docker and deployment standards.
+
+Reuse existing repository tools and available SonarQube reports. Evaluate overall code, not just new code. Record the branch and commit SHA being assessed.
+
+Generate a comprehensive repository health report containing:
+
+- Executive summary and evidence-based health score.
+- Actual metrics and quality gate results.
+- Module-wise assessment.
+- Current versus recommended folder architecture.
+- Findings with file paths, line numbers, severity, evidence and recommended fixes.
+- Security risks and potential production impacts.
+- Duplicate components and opportunities for reuse.
+- Next.js and Cmd+R standards violations.
+- Prioritized remediation roadmap with effort and regression risk.
+- Recommended standards to enforce for future PRs.
+
+Clearly distinguish verified findings, potential risks and checks that could not be performed. Do not invent metrics or claim unavailable SonarQube results.
+
+Generate the report under docs/assessment/. Do not modify application code, dependencies, tests, configurations, pipelines or existing functionality. Do not install new packages, commit or push changes.
