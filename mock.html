@@ -1,12 +1,1 @@
-Perform quick final validation of the homepage refactor.
-
-- Verify Next.js 16.5.1 is installed using the existing lockfile.
-- Verify feature-based architecture, shared components and Cmd+R SCSS standards.
-- Confirm Alex button, arrow icon, images and alignment match production.
-- Review unnecessary inline styles.
-- Run only homepage-related tests, changed-file lint checks, TypeScript comparison and production build.
-- Verify responsiveness at 1440px, 1024px and 375px.
-
-Skip full repository tests, coverage generation and all-route E2E audits. Leave comprehensive validation to the existing PR pipeline.
-
-Preserve functionality and existing changes. Report only failures, remaining issues and modified files. Do not commit or push.
+Keep the current Cmd+R visual improvements. Verify the lockfile installation issue and confirm CI can install dependencies using npm ci. Review the homepage architecture, shared component reuse and scoped SCSS. Identify any remaining blocking issues only. Do not rerun full tests or coverage, change unrelated dependencies, or refactor other pages. Show the final git diff and branch status.
