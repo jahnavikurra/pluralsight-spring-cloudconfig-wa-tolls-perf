@@ -1,1 +1,9 @@
-Investigate the Azure Container App deployment Service Unavailable error during create/update status polling. Verify whether our branch changed Dockerfile, deployment YAML, environment variables or container configuration compared with origin/develop. Do not modify code or pipelines. Identify whether this is an infrastructure or application issue.
+Perform a focused code cleanup review of feature/instructions against origin/develop.
+
+Check the homepage and modified shared components for unused code, duplicate logic, unnecessary hooks, unused SCSS, hardcoded values, duplicate Cmd+R imports, unnecessary wrappers, TypeScript suppressions and debug logs.
+
+Verify adherence to our feature-based Next.js architecture, shared component reuse and Cmd+R standards.
+
+Fix only verified, low-risk cleanup issues introduced by this branch. Preserve UI, images, routing, authentication, RBAC and functionality.
+
+Run changed-file checks and focused tests only. Skip full tests, coverage and unrelated legacy remediation. Report the cleanup summary. Do not commit or push.
