@@ -1,7 +1,1 @@
-Keep the validated dependency security upgrades in the existing feature/instructions branch. Do not create a separate branch or PR.
-
-Commit only package.json, package-lock.json and dependency-security.test.ts as a separate security commit and push to the existing remote branch.
-
-Preserve all Black Duck fixes, homepage changes, onboarding work, backup branches and stashes. Exclude local authentication overrides and environment files.
-
-Do not force-upgrade Nodemailer or Auth.js. Do not rerun completed validation, full tests or coverage. Let the existing PR pipeline validate the changes.
+Commit and push only these six reviewed files to feature/instructions. Preserve existing routing, authentication, RBAC, shared component behavior and dependency security changes. Exclude onboarding work, local authentication overrides and environment files. Do not rerun full tests or coverage. Let the existing PR pipeline validate the changes.
