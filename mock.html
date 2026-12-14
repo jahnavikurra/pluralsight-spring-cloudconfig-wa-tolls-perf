@@ -1,13 +1,7 @@
-Perform a read-only review of feature/ADO_UserCurrentLicence against origin/develop and verify all acceptance criteria for task 4239618.
+Review the existing `/Settings` page and confirm whether it contains hardcoded placeholder data and non-functional controls.
 
-Verify current license display, unavailable and unassigned license states, Admin-only lookup, configured organization restrictions and non-blocking lookup failures.
+If it is an unfinished feature, temporarily hide Settings from the shared Header profile dropdown and safely handle direct route access using existing repository conventions.
 
-When the selected license matches the existing license, verify this exact validation message: "The selected license type matches the user's current license."
+Preserve View Profile, Manage sign-in, Sign Out, existing routing, SSO, GitHub authentication and RBAC across DEV, UAT and PROD.
 
-Verify that changing the selected user or organization does not display stale license information.
-
-Review Cmd+R 1.0.0 compliance using Ashish's official documentation, shared component reuse, scoped SCSS, design tokens and responsive layouts.
-
-Preserve existing license submission functionality, authentication, RBAC and API contracts.
-
-Report each acceptance criterion as Passed, Failed or Not Verified, with file references. Review existing tests without running the full suite. Do not modify, commit or push anything.
+Update only the relevant tests. Do not delete the Settings page or perform unrelated refactoring. Show the changes before committing or pushing.
