@@ -1,7 +1,1 @@
-Keep the existing automatic backend saving for individual checklist tasks. Display saved progress, completion percentage and a clear saving/saved/error indicator.
-
-Replace Submit Progress with Review Progress, showing completed and pending tasks and verifying the existing saved snapshot.
-
-Do not reuse the Refresh Guidance API for submission or create a fake submission flow. Formal snapshot submission and snapshot history can be implemented separately when the backend supports them.
-
-Preserve existing backend contracts, authentication, RBAC and agent functionality. Follow the homepage feature-based architecture, shared components and Cmd+R SCSS standards. Exclude local authentication overrides in proxy.ts and .env.local from commits.
+Redirect the old onboarding route to /onboarding/onboarding-tracker. Update existing navigation references, preserve bookmarks and query parameters, and ensure the new route inherits the same authentication and RBAC restrictions. Do not modify unrelated routing, backend API endpoints or permissions. Follow the feature-based architecture used for the homepage.
