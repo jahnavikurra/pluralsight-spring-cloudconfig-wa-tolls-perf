@@ -1,1 +1,7 @@
-Perform a read-only review of the entire feature/onboarding-agent-ui branch against origin/develop. Confirm ONBOARDING_BACKEND_SCOPE is restricted to onboarding APIs and does not affect existing token flows, Microsoft SSO, GitHub, ADO or RBAC in DEV, UAT and PROD. Verify environment-specific backend URLs and shared-data configuration. Confirm no local authentication bypass is included in the remote branch. Do not modify code or rerun tests.
+Keep the current Onboarding Tracker PR focused on UI/UX, feature-based architecture, Cmd+R design standards, shared component reuse, responsiveness and existing functionality.
+
+Do not make any further authentication, RBAC, token management, middleware or environment configuration changes.
+
+Document the identified authentication, authorization, backend integration and environment configuration gaps as separate developer PBIs with acceptance criteria.
+
+Preserve existing authentication behavior in DEV, UAT and PROD. Do not modify code or rerun completed tests.
