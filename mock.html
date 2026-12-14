@@ -1,1 +1,469 @@
-Confirm temporary network failures cannot retain GitHub session validity indefinitely when token expiry is missing. Verify no authentication bypass or RBAC changes. If safe, commit and push the reviewed fixes to feature/instructions. Do not rerun full tests or perform additional refactoring.
+Act as a senior Next.js architect, React developer and enterprise UX engineer.
+
+Design and implement **Onboarding Tracker** following official Cmd+R design system standards and our approved feature-based Next.js architecture.
+
+Since this is a new feature, use official Cmd+R components and recommended styling directly. Do not introduce legacy styling or customize the design system unnecessarily.
+
+## 1. Review Existing Standards
+
+Before implementation:
+
+- Review the official Cmd+R documentation, Storybook and installed @nfcu/cmdr-core package.
+- Identify supported components, semantic tokens, CSS classes, responsive patterns and package exports.
+- Review src/features/home as the reference for feature-based architecture.
+- Review repository development standards, Copilot instructions and repository-health-report.md, where available.
+- Inspect existing onboarding routes, backend APIs, checklist functionality, snapshot submission and agent integration.
+- Identify existing reusable shared components, hooks, services and utilities.
+
+Do not invent Cmd+R component names, token names or unsupported variants.
+
+## 2. Navigation and Page Structure
+
+Create a single sidebar navigation item named **Onboarding Tracker** under Onboarding.
+
+Use the existing application Header, Sidebar and AppShell.
+
+Provide only three internal tabs:
+
+- Overview
+- Setup
+- Checklist
+
+Do not create separate sidebar navigation items for these tabs.
+
+Provide an **Onboarding Agent** as a collapsible right-side panel accessible from all three tabs.
+
+Do not create a separate Snapshots tab or route.
+
+Keep navigation intuitive, modern, minimal and consistent with the official Cmd+R design system.
+
+Preserve existing route compatibility, bookmarks and access permissions.
+
+## 3. Overview Tab
+
+Provide a personalized onboarding dashboard containing:
+
+- Welcome message.
+- Employee role and team information, where available.
+- Overall onboarding progress.
+- Total, completed and remaining tasks.
+- Recommended next step.
+- Continue Onboarding action.
+- Important onboarding guidance and alerts.
+
+Use official Cmd+R Cards, Progress indicators, Buttons and Alerts wherever supported.
+
+Avoid unnecessary cards, repeated information and excessive empty space.
+
+Display lengthy backend-generated guidance in concise, expandable sections without losing important information or warnings.
+
+## 4. Setup Tab
+
+Provide the existing onboarding initialization and configuration functionality.
+
+Include:
+
+- Employee and team information.
+- Role and onboarding configuration.
+- Required setup fields.
+- Existing backend-generated recommendations.
+- Setup status.
+- Continue to Checklist action.
+
+Use official Cmd+R form layouts, labels, inputs, selects, validation messages and buttons.
+
+Preserve existing required fields, validations and backend contracts.
+
+Handle loading, validation errors, success and failure states.
+
+## 5. Checklist Tab
+
+Provide an intuitive task management experience containing:
+
+- Overall onboarding progress.
+- All, Pending and Completed filters.
+- Task categories.
+- Task status indicators.
+- Expandable task instructions.
+- Mark Complete and Reopen actions.
+- Contextual Ask Agent action for individual tasks.
+- Loading, empty and error states.
+
+Use official Cmd+R Checkbox, Accordion, Badge, Card, Button and Progress components wherever supported.
+
+Avoid redundant status indicators and unnecessary actions.
+
+Ensure progress updates correctly when tasks are completed or reopened.
+
+Preserve checklist state when navigating between tabs or opening the agent.
+
+## 6. Snapshot Submission
+
+Keep snapshot submission within the Checklist tab.
+
+Use a user-friendly primary action named **Submit Progress**.
+
+When the user selects Submit Progress:
+
+- Open an official Cmd+R confirmation dialog.
+- Display completed and pending task counts.
+- Display the progress being submitted.
+- Allow confirmation or cancellation.
+- Submit the existing snapshot payload to the backend.
+- Display success only after receiving backend confirmation.
+- Handle submission failures and allow retry.
+- Prevent duplicate submissions.
+
+Preserve existing snapshot API contracts and payload structures.
+
+Do not create a separate Snapshots tab, snapshot history page or unnecessary backend functionality.
+
+## 7. Onboarding Agent
+
+Implement a contextual AI assistant accessible from all three tabs.
+
+Include:
+
+- Onboarding Agent heading.
+- Personalized welcome message.
+- Suggested questions.
+- Conversation messages.
+- Question input and send action.
+- Loading and error states.
+- Close and reopen actions.
+
+Example suggested questions:
+
+- What should I do next?
+- How do I request Azure DevOps access?
+- How do I set up my development environment?
+- Which tickets do I need to submit?
+
+Allow users to ask questions about individual checklist tasks.
+
+Use the existing agent API and approved shared SidePanel or official Cmd+R panel pattern.
+
+Preserve the user's selected tab, checklist state and conversation when opening or closing the agent.
+
+Do not create a separate chatbot route.
+
+## 8. Mandatory Cmd+R Design System Standards
+
+Use official Cmd+R documentation and supported package exports as the source of truth for:
+
+- Components and component variants.
+- Semantic colors.
+- Typography and font sizes.
+- Spacing, padding and margins.
+- Borders and border radius.
+- Icons.
+- Shadows and elevation.
+- Responsive breakpoints.
+- Focus, hover, active and disabled states.
+- Accessibility.
+- Form validation.
+- Loading and feedback patterns.
+
+Since this is a new feature, use official Cmd+R component appearances directly without customization.
+
+Do not introduce:
+
+- Hardcoded HEX, RGB or HSL colors.
+- Custom typography scales.
+- Custom spacing scales.
+- Custom button or card variants.
+- New Tailwind utilities.
+- Duplicate design tokens.
+- Duplicate component implementations.
+- Unnecessary CSS overrides.
+- Unnecessary !important declarations.
+- Inline styles for static presentation.
+- Custom global CSS.
+- Unsupported Cmd+R variants.
+
+Reuse existing shared components when they comply with Cmd+R standards.
+
+If an existing shared component is not compliant, prefer an officially supported Cmd+R implementation.
+
+If Cmd+R provides CSS rather than React components, use its documented markup and styling patterns through compatible shared wrappers.
+
+Use feature-specific SCSS only for necessary layout and composition not provided by Cmd+R.
+
+Use verified Cmd+R tokens for all necessary feature-specific styling.
+
+Do not modify global shared components or styles without evaluating their impact on existing pages.
+
+Report unsupported design requirements rather than inventing custom component styles.
+
+## 9. Next.js Architecture
+
+Follow the existing App Router and feature-based architecture established for the homepage.
+
+Use the following proposed structure, adapting it to existing repository conventions:
+
+src/
+- app/
+  - onboarding/
+    - onboarding-tracker/
+      - page.tsx
+      - loading.tsx, if required
+      - error.tsx, if required
+- features/
+  - onboarding/
+    - OnboardingTracker.tsx
+    - components/
+      - OnboardingOverview.tsx
+      - OnboardingSetup.tsx
+      - OnboardingChecklist.tsx
+      - OnboardingTask.tsx
+      - OnboardingProgress.tsx
+      - OnboardingAgent.tsx
+      - SnapshotDialog.tsx
+    - hooks/
+    - services/
+    - types.ts
+    - constants.ts
+    - onboarding.scss
+    - tests following existing repository conventions
+
+Reuse the existing shared component directory.
+
+Architecture requirements:
+
+- Keep page.tsx lightweight and responsible for route composition.
+- Preserve existing route compatibility and bookmarks.
+- Separate presentation, state management, business logic and API communication.
+- Use Server Components where appropriate.
+- Use Client Components only where interactions, state or browser APIs require them.
+- Keep server-only logic and credentials outside client bundles.
+- Create reusable hooks and services only where meaningful.
+- Avoid unnecessary wrappers, abstractions and overengineering.
+- Avoid circular dependencies.
+- Follow existing import conventions.
+- Keep components focused on individual responsibilities.
+
+Do not place large feature implementations directly inside page.tsx.
+
+Do not introduce new legacy Pages Router implementations.
+
+## 10. Code Quality and Development Standards
+
+- Use strict TypeScript.
+- Avoid new any types and unnecessary type assertions.
+- Use meaningful names and consistent folder organization.
+- Follow single-responsibility and separation-of-concerns principles.
+- Reuse existing shared components, hooks, services and utilities.
+- Avoid duplicated business logic and API helpers.
+- Avoid unnecessary useEffect calls and repeated API requests.
+- Avoid unnecessary state and prop drilling.
+- Remove unused imports, variables, functions and dead code.
+- Avoid unnecessary ESLint and TypeScript suppressions.
+- Handle asynchronous operations and errors consistently.
+- Follow existing logging standards.
+- Do not log sensitive information or credentials.
+- Introduce no new SonarQube code smells, bugs or security vulnerabilities.
+
+Follow existing repository architecture boundaries and PR quality standards.
+
+## 11. Security and Backend Integration
+
+Preserve existing Entra ID SSO, GitHub authentication and backend RBAC.
+
+- Use existing approved authentication utilities.
+- Validate sessions for protected server-side operations.
+- Preserve backend business-level authorization.
+- Ensure employee-specific checklist and snapshot data isolation.
+- Ensure agent requests use the authorized employee context.
+- Validate request and response payloads.
+- Do not expose access tokens, secrets or backend credentials.
+- Handle HTTP 401, 403 and service errors appropriately.
+- Preserve existing API contracts.
+- Avoid duplicate backend requests.
+- Prevent duplicate snapshot submissions.
+
+Use fictional mock data only in Storybook, tests or explicitly isolated development previews.
+
+Do not introduce mock data as a silent production fallback.
+
+Do not change backend RBAC or authentication architecture unnecessarily.
+
+## 12. Mandatory Responsiveness Across All Resolutions
+
+Implement Onboarding Tracker as a fully responsive feature using official Cmd+R responsive standards and existing IDP layout conventions.
+
+Support continuous resizing across different browser window widths, screen resolutions, orientations and display scaling.
+
+Validate representative viewport widths:
+
+- 320px — Small mobile
+- 375px — Mobile
+- 425px — Large mobile
+- 768px — Tablet
+- 1024px — Small laptop
+- 1280px — Laptop
+- 1366px — Standard laptop
+- 1440px — Large laptop
+- 1536px — Large laptop
+- 1920px — Desktop
+- 2560px — Large desktop
+- 3440px — Ultrawide desktop
+
+These are validation widths, not new CSS breakpoints.
+
+Use official Cmd+R breakpoints and existing responsive layout conventions.
+
+### Layout Requirements
+
+- Use fluid layouts, flexible containers and responsive grids.
+- Avoid unnecessary fixed widths and fixed heights.
+- Avoid unnecessary absolute positioning.
+- Ensure content wraps naturally.
+- Support dynamic backend-generated content.
+- Prevent horizontal page scrolling.
+- Prevent overlapping, clipping and unexpected truncation.
+- Avoid excessive whitespace on larger screens.
+- Maintain readable content widths on ultrawide monitors.
+- Preserve existing Header and Sidebar responsive behavior.
+- Preserve a single primary content scroll area where practical.
+- Avoid unnecessary nested scrollbars.
+- Ensure layout works when the sidebar is expanded or collapsed.
+
+### Component Responsiveness
+
+- Progress cards must adapt naturally to available space.
+- Cards should rearrange according to supported responsive patterns.
+- Checklist task names, descriptions and action buttons must wrap appropriately.
+- Status indicators must remain readable.
+- Overview, Setup and Checklist tabs must remain accessible at all widths.
+- Forms must adapt from multiple columns to a single column when necessary.
+- Long employee names, task descriptions, URLs and backend messages must not break layouts.
+- Submit Progress must remain accessible without clipping.
+- Dialogs must remain usable within available viewport width and height.
+- Loading, empty, success and error states must also be responsive.
+
+### Onboarding Agent Responsiveness
+
+- On larger desktop screens, display the agent in a right-side panel while keeping onboarding content visible.
+- On laptop screens, adapt the content and agent panel to available space without clipping or horizontal scrolling.
+- On tablets and mobile screens, use the approved Cmd+R drawer or overlay pattern.
+- Do not permanently reserve agent panel space when it is closed.
+- Preserve checklist state when the panel opens or closes.
+- Keep the conversation input and send button accessible.
+- Allow long conversations to scroll within the agent panel.
+- Ensure messages, links and code snippets wrap or scroll within their own containers.
+- Prevent the agent from overlapping important navigation or task actions.
+
+### Browser Zoom and Display Scaling
+
+Verify usability at representative browser zoom levels:
+
+- 100%
+- 125%
+- 150%
+- 200%
+
+Verify accessibility and content reflow at narrow effective viewport widths.
+
+Support portrait and landscape layouts where applicable.
+
+Do not assume that physical monitor resolution equals available browser viewport width.
+
+## 13. Accessibility Standards
+
+Follow official Cmd+R accessibility guidance and applicable WCAG AA standards.
+
+Verify:
+
+- Keyboard navigation.
+- Accessible labels.
+- Logical focus order.
+- Accessible tab navigation.
+- Visible focus indicators.
+- Dialog focus management.
+- Focus restoration when closing dialogs and panels.
+- Screen reader announcements.
+- Accessible checklist interactions.
+- Appropriate color contrast.
+- Accessible loading and error states.
+- Buttons and icons with meaningful accessible names.
+
+Do not rely exclusively on color to communicate status.
+
+## 14. Testing and PR Quality Standards
+
+Reuse existing Vitest, Playwright, ESLint, Stylelint, TypeScript and SonarQube infrastructure.
+
+Add focused tests for:
+
+- Internal tab navigation.
+- Setup form validation.
+- Checklist completion and reopening.
+- Progress calculations.
+- Snapshot submission success and failure.
+- Duplicate submission prevention.
+- Agent interactions.
+- Agent loading and error handling.
+- Preservation of checklist state.
+- Authentication and authorization boundaries.
+- Loading and empty states.
+
+Use existing responsive Playwright infrastructure to validate representative viewport widths, browser zoom and agent open/closed states.
+
+Verify that other application routes and shared components are unaffected.
+
+Target:
+
+- Zero new code smells.
+- Zero new bugs.
+- Zero new security vulnerabilities.
+- Zero new TypeScript errors.
+- Zero new ESLint and Stylelint violations.
+- Minimum 80% new-code coverage.
+- Maximum 3% new-code duplication.
+
+Do not introduce new suppressions or weaken existing quality checks.
+
+Do not install duplicate testing libraries.
+
+Run focused onboarding tests, changed-file checks and responsive smoke tests locally.
+
+Leave comprehensive repository validation, full coverage and SonarQube analysis to the existing PR pipeline.
+
+Avoid repeatedly running the full repository test suite.
+
+## 15. Implementation Approach
+
+Implement incrementally in the intended feature branch.
+
+Before implementation, inspect and summarize:
+
+- Current onboarding architecture.
+- Proposed folder structure.
+- Existing reusable components.
+- Official Cmd+R components and verified tokens.
+- Existing API integrations.
+- Responsive layout approach.
+- Potential implementation risks.
+- Unsupported design requirements.
+
+Proceed with implementation using verified standards.
+
+After implementation, provide:
+
+- Final folder structure.
+- Modified and newly created files.
+- Shared components reused.
+- Cmd+R compliance summary.
+- Screenshots of Overview, Setup, Checklist and Agent.
+- Responsive validation results across representative resolutions.
+- Code quality and focused test results.
+- Backend integration verification.
+- Remaining limitations or blockers.
+
+Do not modify unrelated pages, dependencies, global styles, authentication architecture or pipelines.
+
+Do not create another branch or Git worktree unless explicitly requested.
+
+Do not commit or push until reviewed.
+
+The completed Onboarding Tracker should serve as the reference implementation for all future new features developed in the IDP.
