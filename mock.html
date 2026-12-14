@@ -1,3 +1,5 @@
-Verify regression impact of the shared GitHub session hook and permission changes across all consumers. Ensure no routing changes, redirect loops, premature permission clearing during session loading, or impact on Microsoft SSO, ADO, GitHub and existing RBAC.
+Apply the minimal LoginClient.tsx fix using the existing shared GitHub session validity logic. Ensure expired GitHub tokens show the GitHub sign-in option instead of Continue.
 
-Verify login, logout, expired sessions, page refresh, direct URL access and sidebar navigation. Run only relevant authentication and routing tests. Preserve existing behavior and report blockers only. Do not commit or push yet.
+Distinguish temporary network failures from confirmed invalid sessions to avoid unnecessary login redirects without weakening authentication.
+
+Preserve Microsoft SSO, ADO, middleware, backend RBAC, callback URLs and existing routing. Add focused regression tests only. Skip full tests and coverage. Do not commit or push.
