@@ -1,12 +1,1 @@
-Preserve all existing authentication and authorization behavior in DEV, UAT and PROD exactly as it is today.
-
-- Do not modify Microsoft Entra SSO, GitHub authentication, RBAC, session management, token generation, token refresh, middleware or existing authentication configuration.
-- Preserve existing backend authentication, authorization and API permissions.
-- Authentication bypass is strictly for local development because authentication is unavailable on localhost.
-- Do not commit the temporary local authentication bypass in proxy.ts or .env.local.
-- Verify that no deployed environment can activate the local bypass.
-- Preserve existing routing, homepage functionality and shared components.
-- Review the staged diff against origin/develop to confirm no unintended authentication changes.
-- Do not introduce a new authentication mechanism or perform authentication refactoring.
-
-If everything is correct, commit and push the Onboarding Tracker changes to feature/onboarding-agent-ui. Do not repeat completed tests or full coverage. Let the PR pipeline perform validation.
+Perform a read-only review of the entire feature/onboarding-agent-ui branch against origin/develop. Confirm ONBOARDING_BACKEND_SCOPE is restricted to onboarding APIs and does not affect existing token flows, Microsoft SSO, GitHub, ADO or RBAC in DEV, UAT and PROD. Verify environment-specific backend URLs and shared-data configuration. Confirm no local authentication bypass is included in the remote branch. Do not modify code or rerun tests.
