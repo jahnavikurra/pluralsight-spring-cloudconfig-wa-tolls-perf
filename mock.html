@@ -1,71 +1,7 @@
-Perform a controlled Next.js security and dependency upgrade on the current `feature/instructions` branch.
+Keep the validated dependency security upgrades in the existing feature/instructions branch. Do not create a separate branch or PR.
 
-### 1. Verify current branch and dependencies
-- Confirm the current branch, Git status and latest `origin/develop`.
-- Identify why the Next.js security upgrade was reverted after merging develop.
-- Review PR 332651 and the existing Black Duck security fixes.
-- Preserve all existing commits, uncommitted work, onboarding changes, backup branches and stashes.
+Commit only package.json, package-lock.json and dependency-security.test.ts as a separate security commit and push to the existing remote branch.
 
-### 2. Upgrade to the latest stable version
-- Query the approved npm registry to identify the latest stable Next.js version.
-- Do not use canary, beta or release-candidate versions.
-- Verify compatibility with the existing Node.js version, React, React DOM, TypeScript, Auth.js and Cmd+R.
-- Align `next`, `eslint-config-next` and applicable `@next/swc-*` dependencies with compatible versions.
-- Verify `sharp` compatibility and use a security-patched version.
-- Upgrade React or other dependencies only if required for compatibility or security.
+Preserve all Black Duck fixes, homepage changes, onboarding work, backup branches and stashes. Exclude local authentication overrides and environment files.
 
-### 3. Preserve security fixes
-- Preserve all existing Black Duck vulnerability fixes, including Vite, Vitest and cross-spawn.
-- Review existing dependency overrides and ensure none of the previously resolved vulnerabilities are reintroduced.
-- Run production-only and full dependency audits.
-- Fix remaining high and critical vulnerabilities where compatible fixes are available.
-- Report unresolved vulnerabilities separately with recommended remediation.
-- Do not use `npm audit fix --force`.
-
-### 4. Lockfile and installation
-- Regenerate `package-lock.json` using the approved npm version and registry.
-- Avoid unnecessary dependency upgrades and lockfile changes.
-- Verify the actual dependency version changes, not just the textual lockfile diff.
-- Ensure the lockfile is compatible with the npm installation command used by our Dockerfile and Azure DevOps pipelines.
-- Perform a clean installation and confirm the installed Next.js version matches `package.json` and the lockfile.
-- Do not bypass TLS validation or corporate security restrictions.
-
-### 5. Preserve existing functionality
-Do not modify or break:
-- Homepage feature-based architecture.
-- Onboarding Tracker functionality.
-- Microsoft Entra SSO and GitHub authentication.
-- Existing frontend and backend RBAC.
-- ADO and GitHub token flows.
-- Existing routing and navigation.
-- Cmd+R design tokens, shared components and SCSS.
-- Responsive layouts, images or existing UI design.
-- Backend API contracts and environment configurations.
-
-### 6. Focused validation
-- Update and run `dependency-security.test.ts`.
-- Verify ESLint and TypeScript compatibility.
-- Run focused authentication and routing tests if affected by the upgrade.
-- Run the production build using the same build command as CI.
-- Compare new errors and warnings against the develop baseline.
-- Do not run the entire Vitest suite, full coverage or all Playwright tests. Let the PR pipeline handle comprehensive validation.
-
-### 7. PR preparation
-- Keep dependency security changes separate from homepage and onboarding refactoring.
-- Ensure local authentication overrides in `proxy.ts` and `.env.local` are not included.
-- Do not modify pipeline configurations or weaken existing quality gates.
-- Do not reset, force-push, delete branches or remove stashes.
-- Do not commit or push until I approve.
-
-### 8. Final report
-Provide a concise summary containing:
-- Previous and latest stable Next.js versions.
-- Dependency versions before and after.
-- Vulnerabilities resolved and remaining.
-- Compatibility and installation results.
-- Dependency test and production build results.
-- Files changed.
-- Existing versus newly introduced issues.
-- Whether the changes are ready for PR review.
-
-Limit the work to the dependency upgrade and necessary compatibility fixes
+Do not force-upgrade Nodemailer or Auth.js. Do not rerun completed validation, full tests or coverage. Let the existing PR pipeline validate the changes.
