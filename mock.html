@@ -1,1 +1,3 @@
-Confirm the removed Card appearance variant, tests and Cmd+R imports have no remaining consumers across the repository. Verify homepage Cmd+R token compliance and icon compatibility in both routers. Confirm no meaningful test coverage was lost. Report only remaining blockers. Do not modify code or rerun full tests.
+Verify regression impact of the shared GitHub session hook and permission changes across all consumers. Ensure no routing changes, redirect loops, premature permission clearing during session loading, or impact on Microsoft SSO, ADO, GitHub and existing RBAC.
+
+Verify login, logout, expired sessions, page refresh, direct URL access and sidebar navigation. Run only relevant authentication and routing tests. Preserve existing behavior and report blockers only. Do not commit or push yet.
