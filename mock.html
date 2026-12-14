@@ -1,1 +1,21 @@
-Review the remaining uncommitted changes on feature/onboarding-agent-ui. Commit and push only the intended UI/UX changes and follow-up PBI documentation. Exclude the local proxy.ts authentication bypass, .env.local and unrelated files. Preserve existing DEV, UAT and PROD authentication behavior. Do not run additional tests or modify any code. Confirm the final branch status after pushing.
+Perform a read-only Cmd+R 1.0.0 compliance review of the entire feature/onboarding-agent-ui PR against origin/develop.
+
+Use the official Cmd+R documentation, installed @nfcu/cmdr-core package, Storybook references where available, and existing repository development standards as the source of truth.
+
+Verify:
+
+1. **Components:** Use official Cmd+R components where available. Reuse existing shared components where Cmd+R has no equivalent. Identify unnecessary custom or duplicate components.
+2. **Design tokens:** Verify colors, backgrounds, borders, typography, spacing, radius, shadows and focus states against documented Cmd+R tokens.
+3. **Typography:** Verify font family, font sizes, weights, headings and line heights.
+4. **SCSS:** Verify scoped feature styles, proper Sass imports, no hardcoded colors, no Tailwind utilities, no unnecessary overrides and no duplicate global styles.
+5. **UI elements:** Review buttons, cards, tabs, checkboxes, dialogs, progress indicators, badges, inputs, icons and the agent panel.
+6. **Layout:** Verify grid, alignment, spacing and responsive behavior for desktop, laptop and mobile.
+7. **Accessibility:** Verify keyboard navigation, focus states, contrast, ARIA attributes and accessible component usage.
+8. **Architecture:** Verify feature-based folder structure, shared component reuse and separation of UI, hooks and API services.
+9. **Shared component changes:** Specifically verify whether Card appearance="cmdr", controlled Tabs and cmdrButton are necessary and follow official guidance.
+
+For every finding, provide the file and line number, applicable Cmd+R reference, compliance status and recommended correction. Mark anything that cannot be verified against official guidance as unverified.
+
+Provide an overall compliance summary and classify findings as blocking, recommended improvements or compliant.
+
+Do not modify code, authentication, RBAC, routing, backend contracts or environment configuration. Do not rerun full tests, coverage, builds or responsive audits. Review only.
