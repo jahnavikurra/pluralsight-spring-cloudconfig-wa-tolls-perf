@@ -1,1 +1,7 @@
-Redirect the old onboarding route to /onboarding/onboarding-tracker. Update existing navigation references, preserve bookmarks and query parameters, and ensure the new route inherits the same authentication and RBAC restrictions. Do not modify unrelated routing, backend API endpoints or permissions. Follow the feature-based architecture used for the homepage.
+Yes, sync with the latest origin/develop before starting the onboarding refactor.
+
+Verify the current branch and preserve all existing uncommitted changes. Exclude local authentication overrides in proxy.ts and .env.local. Keep homepage changes separate from the onboarding refactor.
+
+Resolve conflicts without losing existing functionality, Cmd+R styles, shared components, routing or RBAC.
+
+Run only focused validation. Do not commit or push without approval.
