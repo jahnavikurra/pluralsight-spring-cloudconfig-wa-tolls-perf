@@ -1,5 +1,12 @@
-Perform final focused validation of feature/onboarding-agent-ui. Open the restored Onboarding Tracker locally and verify Overview, Setup, Checklist, agent panel, progress persistence, sidebar navigation and responsive layout at 1440px and 1024px.
+Preserve all existing authentication and authorization behavior in DEV, UAT and PROD exactly as it is today.
 
-Review the staged diff against origin/develop for unrelated changes. Preserve Cmd+R standards, homepage functionality, authentication, RBAC and backend contracts. Ensure proxy.ts authentication bypass and .env.local are excluded.
+- Do not modify Microsoft Entra SSO, GitHub authentication, RBAC, session management, token generation, token refresh, middleware or existing authentication configuration.
+- Preserve existing backend authentication, authorization and API permissions.
+- Authentication bypass is strictly for local development because authentication is unavailable on localhost.
+- Do not commit the temporary local authentication bypass in proxy.ts or .env.local.
+- Verify that no deployed environment can activate the local bypass.
+- Preserve existing routing, homepage functionality and shared components.
+- Review the staged diff against origin/develop to confirm no unintended authentication changes.
+- Do not introduce a new authentication mechanism or perform authentication refactoring.
 
-Do not repeat completed tests, full coverage or repository assessment. Run the production build only if feasible; otherwise let CI validate it. Do not commit or push until I review the UI.
+If everything is correct, commit and push the Onboarding Tracker changes to feature/onboarding-agent-ui. Do not repeat completed tests or full coverage. Let the PR pipeline perform validation.
