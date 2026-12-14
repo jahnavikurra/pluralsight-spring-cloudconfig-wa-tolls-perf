@@ -1,11 +1,5 @@
-Restore the saved Onboarding Tracker changes into the current feature/onboarding-agent-ui branch after the develop merge.
+Perform final focused validation of feature/onboarding-agent-ui. Open the restored Onboarding Tracker locally and verify Overview, Setup, Checklist, agent panel, progress persistence, sidebar navigation and responsive layout at 1440px and 1024px.
 
-Identify the correct onboarding stash and use stash apply, not pop, to preserve the backup. Resolve conflicts carefully while retaining the latest develop changes, Next.js 16.5.1, security fixes, homepage architecture and shared components.
+Review the staged diff against origin/develop for unrelated changes. Preserve Cmd+R standards, homepage functionality, authentication, RBAC and backend contracts. Ensure proxy.ts authentication bypass and .env.local are excluded.
 
-Preserve the new onboarding design, single sidebar route, Overview/Setup/Checklist tabs, agent panel, snapshot persistence and Cmd+R standards.
-
-Verify old and new onboarding routes, shared component reuse and backend API contracts. Exclude local authentication overrides in proxy.ts and .env.local.
-
-Run focused onboarding, routing and shared component tests only. Do not run full coverage or repository-wide tests.
-
-Show the final changes and remaining issues. Do not commit, push or delete any stashes until reviewed.
+Do not repeat completed tests, full coverage or repository assessment. Run the production build only if feasible; otherwise let CI validate it. Do not commit or push until I review the UI.
