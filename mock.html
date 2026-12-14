@@ -1,5 +1,1 @@
-Apply the minimal LoginClient.tsx fix using the existing shared GitHub session validity logic. Ensure expired GitHub tokens show the GitHub sign-in option instead of Continue.
-
-Distinguish temporary network failures from confirmed invalid sessions to avoid unnecessary login redirects without weakening authentication.
-
-Preserve Microsoft SSO, ADO, middleware, backend RBAC, callback URLs and existing routing. Add focused regression tests only. Skip full tests and coverage. Do not commit or push.
+Confirm temporary network failures cannot retain GitHub session validity indefinitely when token expiry is missing. Verify no authentication bypass or RBAC changes. If safe, commit and push the reviewed fixes to feature/instructions. Do not rerun full tests or perform additional refactoring.
