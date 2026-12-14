@@ -1,1 +1,11 @@
-Commit and push only these six reviewed files to feature/instructions. Preserve existing routing, authentication, RBAC, shared component behavior and dependency security changes. Exclude onboarding work, local authentication overrides and environment files. Do not rerun full tests or coverage. Let the existing PR pipeline validate the changes.
+Restore the saved Onboarding Tracker changes into the current feature/onboarding-agent-ui branch after the develop merge.
+
+Identify the correct onboarding stash and use stash apply, not pop, to preserve the backup. Resolve conflicts carefully while retaining the latest develop changes, Next.js 16.5.1, security fixes, homepage architecture and shared components.
+
+Preserve the new onboarding design, single sidebar route, Overview/Setup/Checklist tabs, agent panel, snapshot persistence and Cmd+R standards.
+
+Verify old and new onboarding routes, shared component reuse and backend API contracts. Exclude local authentication overrides in proxy.ts and .env.local.
+
+Run focused onboarding, routing and shared component tests only. Do not run full coverage or repository-wide tests.
+
+Show the final changes and remaining issues. Do not commit, push or delete any stashes until reviewed.
