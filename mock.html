@@ -1,7 +1,1 @@
-Keep the current Onboarding Tracker PR focused on UI/UX, feature-based architecture, Cmd+R design standards, shared component reuse, responsiveness and existing functionality.
-
-Do not make any further authentication, RBAC, token management, middleware or environment configuration changes.
-
-Document the identified authentication, authorization, backend integration and environment configuration gaps as separate developer PBIs with acceptance criteria.
-
-Preserve existing authentication behavior in DEV, UAT and PROD. Do not modify code or rerun completed tests.
+Review the remaining uncommitted changes on feature/onboarding-agent-ui. Commit and push only the intended UI/UX changes and follow-up PBI documentation. Exclude the local proxy.ts authentication bypass, .env.local and unrelated files. Preserve existing DEV, UAT and PROD authentication behavior. Do not run additional tests or modify any code. Confirm the final branch status after pushing.
