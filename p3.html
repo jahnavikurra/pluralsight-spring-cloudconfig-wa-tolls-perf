@@ -1,27 +1,19 @@
-Simplify the existing `ado-pbi-paste-ready.html` into one PBI with a maximum of five child tasks.
+Review the existing authentication architecture against Next.js 16 standards, the installed NextAuth/Auth.js version and our repository Copilot instructions.
 
-Write it in a natural, professional tone, as a technical lead would write an Azure DevOps work item. Avoid lengthy explanations, repetitive statements, unnecessary technical jargon and excessive headings.
+Propose a centralized server-side authentication architecture with separate Microsoft Entra and GitHub configurations, shared session validation, token management, cookie handling, configuration validation, redirect validation and API error handling.
 
-Include only:
-- Title
-- Description
-- Acceptance Criteria
-- Child Tasks
+Identify duplicate authentication files and utilities, and propose how to consolidate them. Keep API route handlers lightweight and reuse existing shared utilities.
 
-Cover all unresolved frontend authentication issues, secure token handling, Microsoft SSO, GitHub authentication, shared utilities, duplicate code removal and dependency vulnerabilities.
+Preserve backend token-based RBAC as the authoritative authorization mechanism. Do not duplicate backend role or permission validation.
 
-Backend RBAC remains authoritative. Do not duplicate backend role and permission validation.
+Preserve all existing authentication and integrations across DEV, UAT and PROD.
 
-Include the following engineering requirements naturally within the acceptance criteria:
-- Follow existing Next.js architecture and repository Copilot instructions.
-- Reuse shared utilities and remove redundant code.
-- Minimum 80% new-code coverage and 90% branch coverage for critical authentication helpers.
-- Maximum 3% new-code duplication.
-- SonarQube Quality Gate and PR validation must pass.
-- Preserve existing functionality across DEV, UAT and PROD.
-- Establish regression tests before changing authentication logic.
-- Ensure local authentication exceptions never reach deployed environments.
+Show:
+- Current folder structure.
+- Recommended folder structure.
+- Current vs. proposed authentication flow.
+- Files to retain, consolidate or remove.
+- Incremental migration plan.
+- Regression testing, coverage, duplication and SonarQube requirements.
 
-Keep detailed technical findings, affected files, implementation steps and dependencies in a separate reference document for developers using Copilot.
-
-Save both documents under `docs/assessment/`. Do not modify application code.
+Avoid overengineering and unnecessary new files. Follow existing repository standards. Generate the architecture proposal only. Do not modify code.
