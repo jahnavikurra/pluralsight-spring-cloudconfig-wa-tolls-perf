@@ -1,9 +1,31 @@
-Based on the original repository health assessment and prioritized backlog, prepare detailed authentication and authorization PBIs for B-04, B-06, B-10 and B-13, including any relevant authentication findings from B-11.
+Revise the authentication PBIs generated from repository-health-report.md and auth-authorization-pbis.md based on the following architectural clarification.
 
-Compare each finding against the latest origin/develop and exclude issues already fixed in recent PRs.
+Our separate backend repository already implements RBAC. The backend validates the user's identity, roles and resource permissions based on the access token received from the Next.js frontend. The backend is the authoritative source for business-level authorization.
 
-Include the root cause, affected files, security impact, implementation requirements, acceptance criteria, regression testing, priority and dependencies.
+Consolidate all outstanding findings into one main PBI with manageable child tasks.
 
-Preserve existing working Microsoft Entra SSO, GitHub authentication, ADO token flows and RBAC across DEV, UAT and PROD.
+Include the following requirements:
 
-Do not modify application code. Generate developer-ready PBIs for review and assignment.
+- Do not duplicate backend RBAC, user-role validation or business authorization policies in the frontend.
+- Reassess B-04 findings and distinguish genuine frontend security gaps from responsibilities already handled by the backend.
+- Verify that protected frontend API handlers securely obtain and forward appropriate user tokens.
+- Ensure routes that do not use the RBAC-enabled backend have appropriate authentication and authorization.
+- Preserve existing frontend feature visibility and navigation permissions.
+- Address fail-open authentication, token exposure, tenant validation, redirect validation, GitHub token lifecycle, cookie cleanup and authentication error handling.
+- Correctly handle backend 401 and 403 responses.
+- Consolidate duplicate authentication configurations and token-management utilities.
+- Review remaining authentication-related dependency vulnerabilities.
+- Follow Next.js architecture, server/client boundaries, AGENTS.md, Copilot instructions and shared utility standards.
+- Follow Cmd+R guidance for any necessary UI changes.
+- Target at least 80% new-code coverage and 90% branch coverage for critical authentication helpers.
+- Maintain new-code duplication at or below 3%.
+- Ensure no new SonarQube code smells, bugs or security vulnerabilities.
+- Establish regression tests before modifying authentication logic.
+- Preserve existing authorized Microsoft SSO, GitHub, ADO, Graph and backend integrations across DEV, UAT and PROD.
+- Keep local authentication exceptions strictly local.
+
+Mark findings that require backend verification separately. Do not assume backend authorization is missing.
+
+Generate the PBI using the Azure DevOps format: Title, Description, Acceptance Criteria and Child Tasks.
+
+Reference the original assessment findings and exclude already resolved issues. Do not modify application code, backend RBAC, pipelines or environment configurations.
