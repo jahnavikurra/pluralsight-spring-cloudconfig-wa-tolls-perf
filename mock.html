@@ -1,7 +1,9 @@
-Review the existing `/Settings` page and confirm whether it contains hardcoded placeholder data and non-functional controls.
+Based on the original repository health assessment and prioritized backlog, prepare detailed authentication and authorization PBIs for B-04, B-06, B-10 and B-13, including any relevant authentication findings from B-11.
 
-If it is an unfinished feature, temporarily hide Settings from the shared Header profile dropdown and safely handle direct route access using existing repository conventions.
+Compare each finding against the latest origin/develop and exclude issues already fixed in recent PRs.
 
-Preserve View Profile, Manage sign-in, Sign Out, existing routing, SSO, GitHub authentication and RBAC across DEV, UAT and PROD.
+Include the root cause, affected files, security impact, implementation requirements, acceptance criteria, regression testing, priority and dependencies.
 
-Update only the relevant tests. Do not delete the Settings page or perform unrelated refactoring. Show the changes before committing or pushing.
+Preserve existing working Microsoft Entra SSO, GitHub authentication, ADO token flows and RBAC across DEV, UAT and PROD.
+
+Do not modify application code. Generate developer-ready PBIs for review and assignment.
