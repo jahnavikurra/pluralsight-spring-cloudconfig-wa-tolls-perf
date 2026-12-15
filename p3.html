@@ -1,19 +1,20 @@
-Review the existing authentication architecture against Next.js 16 standards, the installed NextAuth/Auth.js version and our repository Copilot instructions.
+Generate a professional architecture diagram showing the recommended authentication architecture for our Next.js IDP Developer Hub.
 
-Propose a centralized server-side authentication architecture with separate Microsoft Entra and GitHub configurations, shared session validation, token management, cookie handling, configuration validation, redirect validation and API error handling.
+Include the following layers:
 
-Identify duplicate authentication files and utilities, and propose how to consolidate them. Keep API route handlers lightweight and reuse existing shared utilities.
+- Browser and React UI.
+- Microsoft Entra SSO and GitHub authentication with independent sessions.
+- Next.js Proxy/Middleware for initial route protection.
+- Centralized server-side authentication layer.
+- Shared session validation, cookie handling, configuration, redirect validation and error handling.
+- Token management for ADO, Microsoft Graph, GitHub and backend APIs.
+- Lightweight Next.js API route handlers.
+- Existing backend RBAC that validates user identity, roles and permissions based on access tokens.
 
-Preserve backend token-based RBAC as the authoritative authorization mechanism. Do not duplicate backend role or permission validation.
+Clearly indicate client-side and server-side boundaries, authentication flows, token forwarding and backend authorization.
 
-Preserve all existing authentication and integrations across DEV, UAT and PROD.
+Show direct ADO, GitHub and Graph API integrations separately where applicable. Do not duplicate backend RBAC in the frontend.
 
-Show:
-- Current folder structure.
-- Recommended folder structure.
-- Current vs. proposed authentication flow.
-- Files to retain, consolidate or remove.
-- Incremental migration plan.
-- Regression testing, coverage, duplication and SonarQube requirements.
+Use a clean enterprise architecture style with navy blue, light blue and white colors, readable labels, grouped components and directional arrows.
 
-Avoid overengineering and unnecessary new files. Follow existing repository standards. Generate the architecture proposal only. Do not modify code.
+Generate an editable Mermaid diagram and export it as SVG or PNG under docs/architecture/. Preserve the existing authentication functionality across DEV, UAT and PROD. Do not modify application code.
