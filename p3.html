@@ -1,15 +1,12 @@
-Keep the existing AS-IS vs TO-BE diagram and layout.
+Keep the current AS-IS vs TO-BE diagram.
 
-Update the proposed state to include:
-- Independent Microsoft and GitHub sessions.
-- Fail-closed authentication.
-- Token expiry, refresh and secure caching.
-- GitHub-specific reauthentication.
-- Protected API handlers using shared auth utilities.
-- Existing backend RBAC remains unchanged.
-- Local-only auth bypass.
+Update the proposed state to clarify:
+- Shared session validation for all protected API routes.
+- Verify authorization for routes without backend RBAC.
+- Fail closed in DEV, UAT and PROD.
+- Authentication bypass exclusively for local development.
+- Provider-specific token recovery before reauthentication.
+- Backend RBAC remains unchanged.
 
-Preserve existing authentication flows in DEV,
-UAT and PROD.
-
-Keep the diagram simple and presentation-friendly.
+Verify the assessment counts against the latest develop
+commit and update documentation only.
