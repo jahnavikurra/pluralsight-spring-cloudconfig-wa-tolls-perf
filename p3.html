@@ -1,20 +1,23 @@
-Generate a professional architecture diagram showing the recommended authentication architecture for our Next.js IDP Developer Hub.
+Review the generated auth-architecture.svg against
+our existing authentication implementation.
 
-Include the following layers:
+Verify:
+- Server-side authentication checks at API handlers.
+- Authorization requirements for routes without
+  backend RBAC.
+- User, session, tenant and scope-based token caching.
+- Concurrent token refresh and Container App replicas.
+- Independent GitHub token expiry and recovery.
+- Secure cookies and logout cleanup.
+- No duplication of backend RBAC.
+- Local-only authentication bypass.
+- Preservation of existing authentication flows
+  in DEV, UAT and PROD.
 
-- Browser and React UI.
-- Microsoft Entra SSO and GitHub authentication with independent sessions.
-- Next.js Proxy/Middleware for initial route protection.
-- Centralized server-side authentication layer.
-- Shared session validation, cookie handling, configuration, redirect validation and error handling.
-- Token management for ADO, Microsoft Graph, GitHub and backend APIs.
-- Lightweight Next.js API route handlers.
-- Existing backend RBAC that validates user identity, roles and permissions based on access tokens.
+Update the architecture diagram and supporting
+documentation with verified findings.
 
-Clearly indicate client-side and server-side boundaries, authentication flows, token forwarding and backend authorization.
+Also generate a simplified AS-IS vs TO-BE comparison
+diagram in landscape format for developer discussion.
 
-Show direct ADO, GitHub and Graph API integrations separately where applicable. Do not duplicate backend RBAC in the frontend.
-
-Use a clean enterprise architecture style with navy blue, light blue and white colors, readable labels, grouped components and directional arrows.
-
-Generate an editable Mermaid diagram and export it as SVG or PNG under docs/architecture/. Preserve the existing authentication functionality across DEV, UAT and PROD. Do not modify application code.
+Do not modify application code.
