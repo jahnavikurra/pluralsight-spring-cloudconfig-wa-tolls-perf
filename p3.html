@@ -1,5 +1,3 @@
-Finalize the AS-IS to current vs TO-BE to recommended authentication diagram.
-Reconcile the 20 vs 21 API route counts. Restrict auth
-bypass to local development only. Preserve existing
-authentication flows in DEV, UAT and PROD and backend
-RBAC. Update documentation only, not application code.
+Require NODE_ENV === 'development' and explicit local
+opt-in for auth bypass. Missing auth configuration must
+never enable bypass. Update documentation only.
