@@ -1,23 +1,15 @@
-Review the generated auth-architecture.svg against
-our existing authentication implementation.
+Keep the existing AS-IS vs TO-BE diagram and layout.
 
-Verify:
-- Server-side authentication checks at API handlers.
-- Authorization requirements for routes without
-  backend RBAC.
-- User, session, tenant and scope-based token caching.
-- Concurrent token refresh and Container App replicas.
-- Independent GitHub token expiry and recovery.
-- Secure cookies and logout cleanup.
-- No duplication of backend RBAC.
-- Local-only authentication bypass.
-- Preservation of existing authentication flows
-  in DEV, UAT and PROD.
+Update the proposed state to include:
+- Independent Microsoft and GitHub sessions.
+- Fail-closed authentication.
+- Token expiry, refresh and secure caching.
+- GitHub-specific reauthentication.
+- Protected API handlers using shared auth utilities.
+- Existing backend RBAC remains unchanged.
+- Local-only auth bypass.
 
-Update the architecture diagram and supporting
-documentation with verified findings.
+Preserve existing authentication flows in DEV,
+UAT and PROD.
 
-Also generate a simplified AS-IS vs TO-BE comparison
-diagram in landscape format for developer discussion.
-
-Do not modify application code.
+Keep the diagram simple and presentation-friendly.
