@@ -1,16 +1,44 @@
-Proceed with Batch A only. Skip Batches B, C, D and E.
+Redesign the three Build Permit Streamlit pages using
+the official NFCU Cmd+R v1.0.0 documentation and assets
+as the single source of truth for UI styling.
 
-Use official Cmd+R v1.0.0 CSS tokens and fonts
-from the extracted package.
+Design standards:
+- Use official semantic tokens for colors, typography,
+  spacing, backgrounds, borders, radius and elevation.
+- Use the approved NFCU logo, icons and fonts.
+- Follow Cmd+R header and navigation guidance.
+- Use navy header and sidebar consistent with our IDP.
+- Follow official button, form, table, card, tab,
+  alert and status indicator specifications.
+- Follow hover, active, disabled, focus and error states.
+- Do not invent tokens, colors or component styles.
+- Avoid duplicated CSS and unnecessary inline styles.
 
-Reuse permit_theme.py and shared CSS for the three
-Build Permit pages. Improve visual layout, colors,
-typography, spacing, buttons, forms and navigation styling.
+Responsive design:
+- Support mobile, tablet, laptop and desktop resolutions.
+- Follow official Cmd+R breakpoints.
+- Use fluid layouts instead of fixed content widths.
+- Maintain readable typography and proper word wrapping.
+- Prevent horizontal overflow, clipping and overlapping.
+- Ensure forms, tables, header and sidebar adapt correctly.
+- Preserve keyboard accessibility and focus indicators.
 
-Preserve all widget keys, fields, labels, routes,
-actions, validations, backend logic and agent behavior.
+Implementation:
+- Retain the existing Streamlit framework.
+- Reuse permit_theme.py and shared CSS.
+- Use official Cmd+R CSS and approved assets.
+- If a Cmd+R component is not compatible with Streamlit,
+  adapt the native widget using verified design tokens
+  and document the limitation.
+- Do not introduce React, Next.js or unnecessary
+  dependencies.
 
-Do not change global Streamlit configuration,
-other agent pages or existing functionality.
+Strictly preserve existing functionality, fields,
+widget keys, navigation, routes, validations,
+authentication, APIs, Python backend and AI agent logic.
 
-Run existing tests and provide before/after screenshots.
+Validate all three pages at multiple screen resolutions.
+Run existing regression tests and provide before/after
+screenshots.
+
+Keep all changes limited to UI/UX presentation.
