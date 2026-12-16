@@ -1,12 +1,5 @@
-Keep the current AS-IS vs TO-BE diagram.
-
-Update the proposed state to clarify:
-- Shared session validation for all protected API routes.
-- Verify authorization for routes without backend RBAC.
-- Fail closed in DEV, UAT and PROD.
-- Authentication bypass exclusively for local development.
-- Provider-specific token recovery before reauthentication.
-- Backend RBAC remains unchanged.
-
-Verify the assessment counts against the latest develop
-commit and update documentation only.
+Finalize the AS-IS to current vs TO-BE to recommended authentication diagram.
+Reconcile the 20 vs 21 API route counts. Restrict auth
+bypass to local development only. Preserve existing
+authentication flows in DEV, UAT and PROD and backend
+RBAC. Update documentation only, not application code.
