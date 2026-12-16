@@ -1,31 +1,109 @@
-Revise the authentication PBIs generated from repository-health-report.md and auth-authorization-pbis.md based on the following architectural clarification.
+                  IDP User
+                     │
+         ┌───────────┴───────────┐
+         │                       │
+    Microsoft SSO           GitHub OAuth
+         │                       │
+         └───────────┬───────────┘
+                     │
+          Next.js Frontend
+                     │
+     ┌───────────────┴───────────────┐
+     │                               │
+  Middleware                  Auth.js Configs
+     │                               │
+     └───────────────┬───────────────┘
+                     │
+       Distributed Authentication
+       ├── Duplicate auth checks
+       ├── Distributed token handling
+       ├── Browser token exposure
+       ├── Inconsistent session handling
+       └── Inconsistent 401/403 handling
+                     │
+              API Route Handlers
+                     │
+         ┌───────────┴───────────┐
+         │                       │
+     Backend APIs          External APIs
+         │                 ADO/GitHub/Graph
+   Token Validation
+   RBAC & Business Rules
 
-Our separate backend repository already implements RBAC. The backend validates the user's identity, roles and resource permissions based on the access token received from the Next.js frontend. The backend is the authoritative source for business-level authorization.
 
-Consolidate all outstanding findings into one main PBI with manageable child tasks.
 
-Include the following requirements:
+   ---------------------------------------------------------
 
-- Do not duplicate backend RBAC, user-role validation or business authorization policies in the frontend.
-- Reassess B-04 findings and distinguish genuine frontend security gaps from responsibilities already handled by the backend.
-- Verify that protected frontend API handlers securely obtain and forward appropriate user tokens.
-- Ensure routes that do not use the RBAC-enabled backend have appropriate authentication and authorization.
-- Preserve existing frontend feature visibility and navigation permissions.
-- Address fail-open authentication, token exposure, tenant validation, redirect validation, GitHub token lifecycle, cookie cleanup and authentication error handling.
-- Correctly handle backend 401 and 403 responses.
-- Consolidate duplicate authentication configurations and token-management utilities.
-- Review remaining authentication-related dependency vulnerabilities.
-- Follow Next.js architecture, server/client boundaries, AGENTS.md, Copilot instructions and shared utility standards.
-- Follow Cmd+R guidance for any necessary UI changes.
-- Target at least 80% new-code coverage and 90% branch coverage for critical authentication helpers.
-- Maintain new-code duplication at or below 3%.
-- Ensure no new SonarQube code smells, bugs or security vulnerabilities.
-- Establish regression tests before modifying authentication logic.
-- Preserve existing authorized Microsoft SSO, GitHub, ADO, Graph and backend integrations across DEV, UAT and PROD.
-- Keep local authentication exceptions strictly local.
+                         IDP User
+                         │
+           ┌─────────────┴─────────────┐
+           │                           │
+    Microsoft Entra SSO          GitHub OAuth
+           │                           │
+           └─────────────┬─────────────┘
+                         │
+              Next.js Frontend
+                         │
+        ┌──────────────────────────────┐
+        │      Middleware / Route Gate │
+        │      Initial Session Check   │
+        └──────────────┬───────────────┘
+                       │
+        ┌──────────────────────────────┐
+        │ Centralized Authentication   │
+        │ ├── Shared Configuration     │
+        │ ├── Session Management        │
+        │ ├── Authentication Guards     │
+        │ └── Local-only Auth Exception │
+        └──────────────┬───────────────┘
+                       │
+        ┌──────────────────────────────┐
+        │ Server-side Token Management │
+        │ ├── Token Acquisition        │
+        │ ├── Token Refresh             │
+        │ ├── Provider-specific Tokens  │
+        │ └── Secure Token Forwarding   │
+        └──────────────┬───────────────┘
+                       │
+        ┌──────────────────────────────┐
+        │ Protected API Route Handlers  │
+        │ ├── Server-side Auth Checks   │
+        │ ├── Shared API Utilities      │
+        │ └── Standard 401/403 Handling │
+        └──────────────┬───────────────┘
+                       │
+          ┌────────────┴────────────┐
+          │                         │
+ ┌──────────────────┐    ┌──────────────────┐
+ │   Backend APIs   │    │  External APIs   │
+ │                  │    │                  │
+ │ Token Validation │    │ Azure DevOps     │
+ │ RBAC             │    │ GitHub           │
+ │ User Permissions │    │ Microsoft Graph  │
+ │ Business Rules   │    │                  │
+ └──────────────────┘    └──────────────────┘
 
-Mark findings that require backend verification separately. Do not assume backend authorization is missing.
 
-Generate the PBI using the Azure DevOps format: Title, Description, Acceptance Criteria and Child Tasks.
 
-Reference the original assessment findings and exclude already resolved issues. Do not modify application code, backend RBAC, pipelines or environment configurations.
+ --------------------------------------------------
+
+ src/
+├── app/
+│   └── api/
+│       ├── auth/
+│       ├── github/
+│       └── ...
+├── lib/
+│   ├── auth/
+│   │   ├── config.ts
+│   │   ├── entra.ts
+│   │   ├── github.ts
+│   │   ├── session.ts
+│   │   ├── guards.ts
+│   │   ├── tokens.ts
+│   │   └── types.ts
+│   └── api/
+│       ├── client.ts
+│       └── error-handler.ts
+├── middleware.ts
+└── components/
