@@ -1,44 +1,15 @@
-Redesign the three Build Permit Streamlit pages using
-the official NFCU Cmd+R v1.0.0 documentation and assets
-as the single source of truth for UI styling.
+Redesign the AI Design Assessment page to match the attached UX mockup using our Cmd+R documentation, Storybook and existing shared components.
 
-Design standards:
-- Use official semantic tokens for colors, typography,
-  spacing, backgrounds, borders, radius and elevation.
-- Use the approved NFCU logo, icons and fonts.
-- Follow Cmd+R header and navigation guidance.
-- Use navy header and sidebar consistent with our IDP.
-- Follow official button, form, table, card, tab,
-  alert and status indicator specifications.
-- Follow hover, active, disabled, focus and error states.
-- Do not invent tokens, colors or component styles.
-- Avoid duplicated CSS and unnecessary inline styles.
+- Inspect the existing Cmd+R implementation and reusable components before making changes.
+- Reuse the existing AppShell, Header and Sidebar.
+- Create four compact KPI cards and a horizontal All Design Totals summary.
+- Consolidate search, status, risk, advanced filters and sorting into one toolbar.
+- Use a shared data table with selectable rows, risk and status badges.
+- Display the selected assessment in a collapsible right-side preview with a View Full Assessment button.
+- Organize detailed assessment content into tabs for Overview, Risks, Remediation, Evidence, Review and History.
+- Use verified Cmd+R semantic tokens for colors, typography, spacing, borders and icons.
+- Follow existing SCSS and repository architecture standards. No hardcoded styles, Tailwind or duplicate components.
+- Ensure responsive laptop and desktop layouts with minimal scrolling.
+- Preserve all existing data, filters, APIs, business logic, authentication, RBAC and reviewer functionality.
 
-Responsive design:
-- Support mobile, tablet, laptop and desktop resolutions.
-- Follow official Cmd+R breakpoints.
-- Use fluid layouts instead of fixed content widths.
-- Maintain readable typography and proper word wrapping.
-- Prevent horizontal overflow, clipping and overlapping.
-- Ensure forms, tables, header and sidebar adapt correctly.
-- Preserve keyboard accessibility and focus indicators.
-
-Implementation:
-- Retain the existing Streamlit framework.
-- Reuse permit_theme.py and shared CSS.
-- Use official Cmd+R CSS and approved assets.
-- If a Cmd+R component is not compatible with Streamlit,
-  adapt the native widget using verified design tokens
-  and document the limitation.
-- Do not introduce React, Next.js or unnecessary
-  dependencies.
-
-Strictly preserve existing functionality, fields,
-widget keys, navigation, routes, validations,
-authentication, APIs, Python backend and AI agent logic.
-
-Validate all three pages at multiple screen resolutions.
-Run existing regression tests and provide before/after
-screenshots.
-
-Keep all changes limited to UI/UX presentation.
+Review the existing implementation and provide a component reuse and implementation plan before modifying code. Do not invent Cmd+R components or tokens.
