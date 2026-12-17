@@ -1,7 +1,29 @@
-Reuse existing shared components wherever available.
-For missing badges and tabs, create reusable shared
-components using verified Cmd+R semantic tokens for
-colors, typography, spacing, borders and states.
-Follow Cmd+R accessibility standards. Avoid hardcoded
-styles and duplicate components. Document adapted
-components in code only, not in the UI.
+Ensure responsive layout and proper overflow handling
+across the entire application.
+
+- Prevent horizontal page scrolling, overlapping,
+  clipping and content extending outside containers.
+- Use fluid widths, responsive layouts, min-width: 0
+  and box-sizing: border-box where applicable.
+- Avoid fixed widths and heights that break responsiveness.
+- Allow long project names, IDs and descriptions to wrap
+  naturally without breaking table alignment.
+- Ensure buttons, badges, filters and dropdowns remain
+  fully visible and accessible.
+- Allow filter controls to wrap on smaller screens.
+- Display KPI cards in 4, 2 or 1 columns based on available width.
+- Stack the preview below the table when space is insufficient.
+- Keep a single main vertical page scroll wherever possible.
+- Allow table-only horizontal scrolling as a last resort.
+- Do not use overflow:hidden to mask layout issues.
+- Preserve readable font sizes and Cmd+R spacing tokens.
+- Avoid brittle CSS overrides targeting generated Streamlit classes.
+
+Validate all pages, tabs and expanded states at:
+1280x720, 1366x768, 1440x900, 1536x864,
+1920x1080 and 2560x1440, including 125%, 150%
+and 200% browser zoom.
+
+Use browser automation to detect overflow, capture
+screenshots and fix identified issues before completion.
+Preserve all existing functionality.
