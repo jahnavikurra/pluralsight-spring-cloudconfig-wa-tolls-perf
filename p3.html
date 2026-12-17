@@ -1,15 +1,7 @@
-Redesign the AI Design Assessment page to match the attached UX mockup using our Cmd+R documentation, Storybook and existing shared components.
-
-- Inspect the existing Cmd+R implementation and reusable components before making changes.
-- Reuse the existing AppShell, Header and Sidebar.
-- Create four compact KPI cards and a horizontal All Design Totals summary.
-- Consolidate search, status, risk, advanced filters and sorting into one toolbar.
-- Use a shared data table with selectable rows, risk and status badges.
-- Display the selected assessment in a collapsible right-side preview with a View Full Assessment button.
-- Organize detailed assessment content into tabs for Overview, Risks, Remediation, Evidence, Review and History.
-- Use verified Cmd+R semantic tokens for colors, typography, spacing, borders and icons.
-- Follow existing SCSS and repository architecture standards. No hardcoded styles, Tailwind or duplicate components.
-- Ensure responsive laptop and desktop layouts with minimal scrolling.
-- Preserve all existing data, filters, APIs, business logic, authentication, RBAC and reviewer functionality.
-
-Review the existing implementation and provide a component reuse and implementation plan before modifying code. Do not invent Cmd+R components or tokens.
+Reuse existing shared components wherever available.
+For missing badges and tabs, create reusable shared
+components using verified Cmd+R semantic tokens for
+colors, typography, spacing, borders and states.
+Follow Cmd+R accessibility standards. Avoid hardcoded
+styles and duplicate components. Document adapted
+components in code only, not in the UI.
