@@ -1,1 +1,117 @@
-Refine the AI Design Assessment dashboard. Match Pattern Catalog typography, align equal-height KPI cards, use consistent blue action buttons, improve search and filter widths, and balance the worklist and preview panel. Fix all text clipping, wrapping, overflow and excessive spacing. Use Cmd+R tokens and existing components only. Preserve original functionality, filters, permissions and assessment data. Do not introduce new features.
+Act as a senior Next.js architect, frontend governance lead,
+and DevSecOps engineer.
+
+D1 (shared component governance) and D4 (Cmd+R theme
+variable enforcement) are completed. Review and preserve
+those implementations.
+
+Implement D2 and D3 in separate, reviewable commits.
+
+D2 – Styling Governance
+
+1. Allow new SCSS files only in approved locations:
+   - src/styles/_*.scss
+   - src/features/<feature>/<feature>.scss
+
+2. Ensure approved SCSS files are registered through the
+   existing styles.scss entry point.
+
+3. Block unauthorized new CSS files, CSS modules,
+   Tailwind classes, inline styles, and styling libraries.
+
+4. Enforce official Cmd+R design tokens and typography
+   mixins for colors, fonts, font sizes, font weights,
+   spacing, borders, radius, shadows and line heights.
+
+5. Disallow hardcoded styling values where approved
+   Cmd+R tokens are available.
+
+6. Allow approved IDP tokens only when they follow the
+   existing Cmd+R alias policy.
+
+7. Validate token names against the installed Cmd+R
+   package. Do not invent tokens or custom font sizes.
+
+D3 – Next.js Architecture Governance
+
+1. Inspect the existing repository structure and enforce
+   separation between:
+   - app/
+   - features/
+   - components/ui/
+   - lib/
+   - services/
+
+2. Keep App Router pages and layouts focused on routing
+   and composition rather than complex business logic.
+
+3. Prevent shared UI components from importing feature
+   modules, routes or feature-specific business logic.
+
+4. Prevent direct cross-feature imports unless explicitly
+   approved through a shared abstraction.
+
+5. Enforce server and client component boundaries.
+
+6. Prevent server-only modules, authentication helpers,
+   private API helpers and sensitive environment variables
+   from being imported into client components.
+
+7. Enforce centralized environment variable access.
+   Allow only NEXT_PUBLIC_ variables in client code.
+
+8. Enforce API and service-layer separation. Prevent
+   unauthorized direct API calls in presentation components.
+
+9. Detect circular dependencies. Measure lint performance
+   before making this check blocking.
+
+10. Validate Next.js App Router types, route parameters
+    and page/layout exports using the installed version's
+    supported type-generation and TypeScript checks.
+
+PR Quality Gate Requirements
+
+- Block only newly introduced violations compared with
+  the merge-base of the target branch.
+- Do not block existing technical debt.
+- Do not exclude entire legacy files from new-code checks.
+- Use trusted target-branch rules and configurations.
+- Prevent unauthorized inline suppression and bypasses.
+- Use the existing reviewer-protected exception registry.
+- Preserve all existing PR checks and security scans.
+- Provide file name, line number, violated rule and
+  recommended fix for each new violation.
+- Use existing ESLint, Stylelint and quality-gate tooling.
+- Avoid introducing new dependencies.
+
+Documentation
+
+Update:
+- GitHub Copilot instructions
+- Cmd+R styling instructions
+- Next.js architecture instructions
+- Frontend engineering standards
+- README and local validation commands
+
+Testing and Validation
+
+- Add positive and negative tests for every new rule.
+- Verify existing violations remain non-blocking.
+- Verify new violations fail PR validation.
+- Test changed, renamed and newly created files.
+- Run existing quality checks, TypeScript and relevant tests.
+- Report pipeline performance impact.
+
+Restrictions
+
+- Do not refactor existing application pages.
+- Do not migrate legacy code as part of this implementation.
+- Do not change authentication, SSO, RBAC, API behavior,
+  routing, UI appearance or deployment pipelines.
+- Do not weaken existing D1 and D4 enforcement.
+- Do not push or merge changes without my approval.
+
+Provide a final summary of changed files, implemented
+rules, test results, remaining gaps and any external
+Azure DevOps configuration required.
