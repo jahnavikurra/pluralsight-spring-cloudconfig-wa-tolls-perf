@@ -1,14 +1,4 @@
-I want to deploy the current Cmd+R v0.8.0 Phase 1 feature branch to our DEV Azure Container App for visual testing.
+Test-Path "$env:USERPROFILE\.sonarlint\ssl\truststore.p12"
 
-Our tests and production build have already passed. Do not rerun them unnecessarily.
 
-1. Inspect the existing Azure DevOps deployment pipeline, Dockerfile, container registry configuration, and DEV Azure Container App deployment process.
-2. Identify how to build and deploy the current feature branch without merging into develop.
-3. Verify @nfcu/cmdr-core is available during the Docker build, including any local tarball dependency.
-4. Use our existing pipeline and deployment conventions. Do not create a new pipeline unless necessary.
-5. Prefer an isolated test revision without affecting existing DEV users or traffic.
-6. Preserve all existing DEV environment variables, secrets, authentication, RBAC, and backend configurations.
-7. Provide the exact steps to deploy and access the test revision.
-8. Do not modify files, commit, push, merge, or trigger deployment automatically.
-
-Keep the process minimal and fast.
+"sonarlint.ls.vmargs": "-Dsonarlint.ssl.trustStorePath=C:/Users/YOUR_USERNAME/.sonarlint/ssl/truststore.p12 -Dsonarlint.ssl.trustStorePassword=sonarlint -Dsonarlint.ssl.trustStoreType=PKCS12"
