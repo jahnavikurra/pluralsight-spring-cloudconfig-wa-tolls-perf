@@ -1,4 +1,6 @@
 Test-Path "$env:USERPROFILE\.sonarlint\ssl\truststore.p12"
 
+-Dsonarlint.ssl.trustStorePath=C:/Users/YOUR_USERNAME/.sonarlint/ssl/truststore.p12 -Dsonarlint.ssl.trustStorePassword=sonarlint -Dsonarlint.ssl.trustStoreType=PKCS12
+
 
 "sonarlint.ls.vmargs": "-Dsonarlint.ssl.trustStorePath=C:/Users/YOUR_USERNAME/.sonarlint/ssl/truststore.p12 -Dsonarlint.ssl.trustStorePassword=sonarlint -Dsonarlint.ssl.trustStoreType=PKCS12"
