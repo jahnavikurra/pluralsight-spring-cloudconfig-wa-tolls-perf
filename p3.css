@@ -1,1 +1,65 @@
-I was referring to PR 1 (Gate Integrity) and PR 4 (Next.js Architecture Rules), not D1 and D4. Review the original implementation plan and existing commits. Identify completed and pending PR checks, preserve all existing changes, and implement the next pending items without duplicating completed work. Block only new violations and do not modify legacy application code.
+Act as a senior Next.js architect, frontend governance lead and DevSecOps engineer.
+
+Continue the original P1–P10 PR quality governance implementation plan. P1 and P4 have already been worked on, along with D2 styling governance and D3 architecture enforcement.
+
+First inspect the current branch, Git history, existing rules, tests, pipeline configurations and documentation. Map the existing implementation against P1–P10. Do not duplicate completed work.
+
+Complete the remaining governance requirements in dependency order:
+
+**P2 – Pipeline efficiency and reporting**
+- Optimize npm caching, build execution and test performance.
+- Generate Next.js route types before TypeScript validation.
+- Provide actionable PR summaries with violations, recommended fixes, execution times and existing technical debt.
+- Retain the existing two-agent pipeline architecture.
+
+**P3 – Code-quality enforcement**
+- Block newly introduced ESLint errors and warnings.
+- Enforce TypeScript standards, including no explicit any, unauthorized TypeScript suppressions and unnecessary console logging.
+- Prevent sensitive logging, unauthorized UI libraries and inline styling.
+- Preserve existing legacy violations as baseline debt.
+
+**P4 – Next.js architecture**
+- Verify existing architecture rules and complete only missing requirements.
+- Enforce module boundaries, server/client separation, environment-variable access, service/API separation and circular dependency prevention.
+- Preserve existing authentication, authorization, RBAC and API behavior.
+
+**P5 – Cmd+R styling governance**
+- Enforce approved Cmd+R design tokens, typography, colors, spacing and SCSS locations.
+- Allow only approved application aliases mapped to Cmd+R tokens.
+- Block newly introduced hardcoded design values, unauthorized CSS files and custom styling libraries.
+- Validate Stylelint coverage and prevent unauthorized token declarations.
+
+**P6 – Tailwind enforcement**
+- Complete AST-based detection of unauthorized Tailwind classes.
+- Verify detection accuracy before retiring existing regex checks.
+
+**P7 – Shared component governance**
+- Enforce reuse of approved Cmd+R-backed shared UI components.
+- Block unauthorized duplicate components and inconsistent implementations of existing UI controls.
+
+**P8 – Dependency governance**
+- Block newly introduced High/Critical vulnerabilities and unauthorized dependencies.
+- Compare against the existing dependency vulnerability baseline.
+- Preserve Black Duck and Checkmarx integration requirements.
+
+**P9 – Coverage and security quality gates**
+- Enforce minimum 80% coverage on new code and maximum 3% duplication through the applicable checks.
+- Block new SonarQube bugs, vulnerabilities, code smells and unreviewed security hotspots according to the approved quality gate.
+- Validate SonarQube PR analysis and decoration.
+- Identify external configuration requirements for Black Duck, Checkmarx and secret scanning. Required security checks must not silently pass when unavailable.
+
+**P10 – Documentation**
+- Update Copilot instructions, repository engineering standards, README, Cmd+R references and local validation commands.
+
+**Mandatory constraints**
+- Block only newly introduced violations compared with the appropriate target-branch baseline.
+- Do not perform bulk remediation of existing technical debt.
+- Do not redesign existing pages or change application functionality.
+- Preserve SSO, RBAC, APIs, routing and deployment functionality.
+- Protect gate scripts, configurations and exception registries against PR-level bypass.
+- Do not introduce unnecessary dependencies, broad exclusions or rule suppressions.
+- Preserve existing branch changes. Do not create additional branches unnecessarily.
+- Implement one phase at a time with independent commits and automated tests.
+- Do not push or merge automatically.
+
+Start by reporting the completed, partially completed and pending phases. Then implement P2 and P3 wherever requirements are missing, validate them, and report the results before proceeding to subsequent phases.
