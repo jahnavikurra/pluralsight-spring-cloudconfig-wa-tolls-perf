@@ -1,25 +1,23 @@
-Do not introduce any additional Black Duck or
-Checkmarx stages, jobs, templates, scripts, service
-connections, agent pools or custom reporting.
+Before proceeding with removals, investigate how
+the two existing projects enable Black Duck and
+Checkmarx PR gating through the Modern Deployment
+Framework.
 
-Reuse the existing enterprise Modern Deployment
-Framework scanner configuration and security gates.
+Check whether IDP can reuse the same approved
+configuration without custom scanner stages,
+jobs, scripts, overrides or additional agents.
 
-Review the changes already introduced in this
-branch for Black Duck and Checkmarx against
-origin/develop.
+Our goal is to avoid duplicate scans while retaining
+High/Critical security enforcement wherever supported.
 
-Identify any unnecessary or duplicate PR scanner
-integrations and recommend what should be removed
-or retained before making changes.
+Do not modify existing deployment pipelines or
+shared enterprise templates.
 
-Preserve the existing deployment pipeline,
-security policies and PRE-PROD/PROD behavior.
+If native PR gating is not supported for IDP,
+document the limitation and recommend the minimum
+required change.
 
-Retain all completed SonarQube, Next.js architecture,
-Cmd+R, shared component and P1-P10 governance changes.
+Preserve all SonarQube and P1-P10 governance work.
 
-Do not create another branch, push, merge or rerun
-the full test suite.
-
-Provide a concise review first.
+Perform a read-only review. Do not remove anything
+until the approach is confirmed.
