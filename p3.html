@@ -1,23 +1,32 @@
-Before proceeding with removals, investigate how
-the two existing projects enable Black Duck and
-Checkmarx PR gating through the Modern Deployment
-Framework.
+Correction to the previous instructions:
 
-Check whether IDP can reuse the same approved
-configuration without custom scanner stages,
-jobs, scripts, overrides or additional agents.
+Retain Black Duck and Checkmarx scanning, severity
+enforcement and reporting in the PR check pipeline.
 
-Our goal is to avoid duplicate scans while retaining
-High/Critical security enforcement wherever supported.
+Do not introduce any changes to the existing native
+Modern Deployment Framework deployment pipeline.
 
-Do not modify existing deployment pipelines or
-shared enterprise templates.
+Reuse existing enterprise-approved Black Duck and
+Checkmarx templates, service connections, policies
+and agent pools wherever supported.
 
-If native PR gating is not supported for IDP,
-document the limitation and recommend the minimum
-required change.
+Remove only unnecessary custom overrides and
+duplicate implementations, provided that PR
+security enforcement remains functional.
 
-Preserve all SonarQube and P1-P10 governance work.
+Preserve the Checkmarx reporting improvements,
+Black Duck gates, SonarQube governance and all
+P1-P10 changes.
 
-Perform a read-only review. Do not remove anything
-until the approach is confirmed.
+If custom PR stages are required because native
+MDF PR gating is unavailable for IDP, retain them
+and document the dependency rather than removing
+security enforcement.
+
+Ensure frontend-idp-containerapp-pipeline.yml
+has zero diff against origin/develop.
+
+Do not change PRE-PROD/PROD behavior.
+Keep DEV/UAT gating as a separate Cloud Team task.
+
+Continue on the existing branch. Do not push or merge.
