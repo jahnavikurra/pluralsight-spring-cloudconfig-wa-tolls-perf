@@ -1,31 +1,30 @@
-Continue the original PR governance implementation plan and complete P5, P6 and P7 on the existing branch.
+Continue the original P1–P10 governance plan on the existing branch.
 
-**P5 – Cmd+R styling governance**
-- Complete Stylelint enforcement for CSS and SCSS.
-- Enforce approved Cmd+R colors, typography, font sizes, spacing, borders, shadows and other design tokens.
-- Block unauthorized custom token declarations, hardcoded design values and unapproved SCSS locations.
-- Allow only approved IDP aliases mapped to Cmd+R tokens.
-- Validate against the installed Cmd+R package and official documentation without inventing tokens.
+Complete P8, P9 and P10 without duplicating completed implementations.
 
-**P6 – Tailwind enforcement**
-- Implement AST-based detection of unauthorized Tailwind classes, including conditional and dynamically composed class names where statically detectable.
-- Validate against the existing regex implementation before replacing it.
+**P8 – Dependency governance**
+- Block newly introduced High and Critical dependency vulnerabilities using baseline comparison.
+- Enforce approved dependencies and detect unauthorized package additions.
+- Validate package.json and lockfile changes.
+- Integrate Black Duck policy and license checks where supported.
 
-**P7 – Shared component governance**
-- Audit existing shared components and establish the approved component list.
-- Enforce reuse of approved buttons, inputs, dropdowns, cards, radio buttons, checkboxes, tables and other available shared components.
-- Restrict direct Radix imports to approved shared-component wrappers.
-- Prevent unauthorized duplicate components while allowing legitimate feature-specific components.
+**P9 – Coverage and security governance**
+- Enforce minimum 80% changed-line code coverage and maximum 3% new-code duplication.
+- Block new SonarQube bugs, code smells, vulnerabilities and unreviewed security hotspots.
+- Configure SonarQube PR analysis and quality gate enforcement.
+- Integrate Checkmarx, Black Duck and secret-scanning checks.
+- Fail required security checks when scans fail or results are unavailable.
+- Document external configuration, licensing and permissions separately.
 
-**Mandatory requirements**
-- Block only newly introduced violations.
-- Preserve existing legacy code and UI appearance.
-- Do not modify application functionality, authentication, SSO, RBAC, APIs or routing.
-- Do not duplicate existing implementations or create unnecessary branches.
-- Protect all new governance rules against PR-level bypass.
-- Add positive and negative automated tests for every new rule.
-- Maintain separate commits for P5, P6 and P7.
-- Run the full test suite sequentially, production build and trusted PR quality gate.
-- Update relevant Copilot instructions and engineering standards.
+**P10 – Documentation**
+- Finalize Next.js architecture standards, Cmd+R governance documentation, shared component guidelines, Copilot instructions and developer validation commands.
 
-Report implementation results, existing debt, new violations, execution times and remaining gaps. Do not start P8 or P9 until these changes are reviewed. Do not push or merge automatically.
+**Before finalizing**
+- Verify the remaining P5–P7 gaps, including missing shared Input and Select wrappers, Stylelint coverage, unauthorized token declarations, dynamic Tailwind detection limitations and moved-code baseline bypass risks.
+- Do not migrate existing application pages.
+- Preserve existing functionality, SSO, RBAC, APIs and UI.
+- Do not increase pipeline agents or enable unstable test parallelism.
+- Maintain separate commits for each phase without rewriting existing commits.
+- Run the complete sequential test suite once after all changes, production build and both trusted and branch quality gates.
+
+Provide a final P1–P10 completion matrix, enforcement results, test results, performance metrics and pending Azure DevOps configuration. Do not push or merge automatically.
