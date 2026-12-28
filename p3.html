@@ -1,41 +1,9 @@
-Proceed with resolving B1 and B2.
-
-For B1:
-- Merge the latest origin/develop into
-  feature/pr-architecture-rules using a merge commit.
-- Do not rebase or rewrite history.
-- Verify WizardFormError is an approved shared
-  component and update SHARED_UI_EXPORTS accordingly.
-- Rerun the affected tests.
-
-For B2:
-- Design a controlled one-time bootstrap for the
-  first governance PR.
-- Use independently reviewed, approved and pinned
-  gate code for the bootstrap.
-- Do not allow an unrestricted fallback to
-  PR-authored gate scripts.
-- Preserve all existing mandatory checks.
-- Fail closed if trusted gate compatibility cannot
-  be established.
-- Do not bypass branch policies or security gates.
-- Document the required gate-owner approval.
-
-Preserve all P1-P10, SonarQube, Black Duck and
-Checkmarx changes.
-
-Keep existing deployment pipelines unchanged.
-MDF changes are out of scope.
-
-Run affected tests, trusted and branch quality
-gates, and pipeline configuration validation.
-
-Correct the PR description to acknowledge that
-Black Duck and Checkmarx use enterprise policies
-and are not strictly PR-diff-only checks.
-
-Once B1 is resolved and the approved bootstrap
-approach is confirmed, push the existing feature
-branch and create a PR targeting develop.
-
-Do not auto-complete, merge or bypass policies.
+Proceed with pushing the existing feature/pr-architecture-rules branch and creating a draft PR targeting develop.
+- Preserve all P1–P10 governance changes.
+- Retain SonarQube, Black Duck and Checkmarx in the PR check.
+- Keep existing deployment pipelines and shared MDF templates unchanged.
+- Provide the full commit hash and instructions for configuring the protected bootstrap variable.
+- Ensure bootstrap approval is independently controlled by authorized gate owners.
+- Do not bypass any quality gates, enable auto-complete or merge the PR.
+- Do not rerun the full test suite locally. Validate through the actual Azure DevOps PR pipeline.
+- Return the PR URL and remaining configuration requirements.
