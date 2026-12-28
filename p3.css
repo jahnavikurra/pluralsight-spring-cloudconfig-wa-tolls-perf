@@ -1,7 +1,33 @@
-Does the Checkmarx PR summary display existing and newly
-introduced High, Medium and Low findings separately,
-including vulnerability counts and a link to the scan report?
+Proceed with the Checkmarx PR reporting improvements
+on the existing branch.
 
-Confirm that new High findings block PR validation.
-Show me the current report format and enforcement logic.
-Do not make changes yet.
+1. Display existing, new and total findings separately
+   for High, Medium and Low severities.
+
+2. Reuse CxNewMediumCount and CxNewLowCount from
+   the existing shared Checkmarx template.
+
+3. Display the scan ID, scan status, applied thresholds,
+   blocking reason and scan report or artifact link.
+
+4. Verify whether a single new High finding blocks
+   the PR. Our required threshold is zero new High
+   findings, subject to approved AppSec policy.
+
+5. Report any existing Medium findings that block
+   under the enterprise policy. Do not silently weaken
+   or bypass the shared security policy.
+
+6. Clearly distinguish enterprise baseline findings
+   from findings introduced specifically by the PR.
+
+7. Correct the consolidated PRSummary wording.
+
+8. Reuse existing configuration for report links.
+   Do not hardcode credentials or expose secrets.
+
+9. Preserve existing security evidence validation,
+   production pipelines and shared templates.
+
+Run focused tests only. Do not rerun the full test suite.
+Do not create another branch, push or merge.
