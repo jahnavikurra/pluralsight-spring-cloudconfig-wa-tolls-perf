@@ -1,7 +1,7 @@
-Before requeuing PR #335678:
-- Identify the two Black Duck High vulnerabilities, affected packages, installed versions, recommended fixes and whether they already exist in develop.
-- Verify existing SonarQube service connections, variables and credentials to avoid duplicate configuration.
-- List the exact pending Azure DevOps permissions and bootstrap configuration steps.
-- Verify that summary artifact error handling does not weaken mandatory quality or security enforcement.
-- Do not modify application code, MDF, deployment pipelines or security thresholds.
-- Do not requeue the build until the required configuration is completed.
+Complete both proposed follow-ups in one commit: correct the Checkmarx pool documentation and add a regression test ensuring only the summary artifact publishing task uses continueOnError.
+
+Push to the existing PR #335678 and provide the final bootstrap commit hash.
+
+Keep existing dependency remediation separate. Preserve all governance and security enforcement. Do not modify MDF, deployment pipelines or application functionality.
+
+Do not rerun the full local test suite or requeue the PR build until the pending configuration and independent gate-owner approval are completed.
