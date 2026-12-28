@@ -1,28 +1,7 @@
-Update the existing frontend deployment pipeline,
-not the PR validation pipeline.
+Does the Checkmarx PR summary display existing and newly
+introduced High, Medium and Low findings separately,
+including vulnerability counts and a link to the scan report?
 
-Black Duck and Checkmarx are already configured for
-PreProd and Prod using the Modern Deployment Framework.
-
-Review the existing PreProd and Prod configuration and
-extend the same security scanning and gating configuration
-to lower environments.
-
-Requirements:
-- Reuse existing modern deployment templates.
-- Reuse the established Black Duck and Checkmarx configuration.
-- Map environment-specific parameters, service connections,
-  scan projects and security policies appropriately.
-- Apply the same supported High and Critical severity
-  enforcement to lower environments.
-- Preserve existing PreProd and Prod behavior.
-- Do not duplicate templates or create another pipeline.
-- Do not provision additional agents.
-- Do not modify the completed PR check governance implementation.
-- Preserve existing deployment approvals and permissions.
-
-Make minimal changes and run focused pipeline validation only.
-Provide the environment-wise configuration mapping and
-identify any external configuration required.
-
-Do not push or merge.
+Confirm that new High findings block PR validation.
+Show me the current report format and enforcement logic.
+Do not make changes yet.
