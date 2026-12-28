@@ -1,58 +1,25 @@
-Continue on feature/pr-architecture-rules and finalize
-SonarQube governance in the frontend PR check.
+Do not introduce any additional Black Duck or
+Checkmarx stages, jobs, templates, scripts, service
+connections, agent pools or custom reporting.
 
-Reuse the existing shared SonarQube template, service
-connection, agent pools and coverage generation.
+Reuse the existing enterprise Modern Deployment
+Framework scanner configuration and security gates.
 
-Enforce the following on PR new code:
+Review the changes already introduced in this
+branch for Black Duck and Checkmarx against
+origin/develop.
 
-- Zero new issues, including code smells, bugs and
-  vulnerabilities.
-- Maximum 3% code duplication.
-- Minimum 80% test coverage.
-- 100% security hotspot review.
-- A ratings for security, reliability and maintainability.
-- Block failed, missing or incomplete quality gate
-  results.
+Identify any unnecessary or duplicate PR scanner
+integrations and recommend what should be removed
+or retained before making changes.
 
-Verify SonarQube analysis maps to the actual Azure
-DevOps PR, source branch, target branch and analyzed
-commit, not just the main project branch.
+Preserve the existing deployment pipeline,
+security policies and PRE-PROD/PROD behavior.
 
-Check whether small-change exemptions affect the
-coverage and duplication thresholds. Require strict
-enforcement where supported.
+Retain all completed SonarQube, Next.js architecture,
+Cmd+R, shared component and P1-P10 governance changes.
 
-Report existing and new findings separately.
-Do not block unrelated legacy technical debt.
+Do not create another branch, push, merge or rerun
+the full test suite.
 
-Support controlled false-positive and hotspot review
-workflows with authorized reviewers, justification,
-PBI references and approved temporary exceptions.
-Do not allow exceptions to bypass mandatory SonarQube
-or enterprise security policies.
-
-Enhance the existing PRSummary with:
-- New and existing issue counts.
-- Severity breakdown.
-- Coverage and duplication percentages.
-- Hotspot review status.
-- Quality gate status.
-- Exact blocking reasons.
-- Affected files and remediation guidance.
-- Direct SonarQube PR analysis links.
-
-Prevent unauthorized exclusions, NOSONAR suppressions
-and weakening of quality gate configurations.
-
-Avoid duplicate Sonar scans, duplicate test execution
-and additional build agents.
-
-Preserve P1-P10, Checkmarx and Black Duck changes.
-Do not modify the normal deployment pipeline or
-application functionality.
-
-Run focused tests and relevant gate checks only.
-Document required SonarQube server-side configuration.
-
-Do not create another branch, push or merge.
+Provide a concise review first.
