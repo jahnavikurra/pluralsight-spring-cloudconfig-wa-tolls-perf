@@ -1,142 +1,41 @@
-Act as a senior Next.js architect, DevSecOps engineer
-and enterprise PR reviewer.
+Proceed with resolving B1 and B2.
 
-Perform the final comprehensive review of the existing
-feature/pr-architecture-rules branch against
-origin/develop before creating the pull request.
+For B1:
+- Merge the latest origin/develop into
+  feature/pr-architecture-rules using a merge commit.
+- Do not rebase or rewrite history.
+- Verify WizardFormError is an approved shared
+  component and update SHARED_UI_EXPORTS accordingly.
+- Rerun the affected tests.
 
-1. COMPLETE BRANCH REVIEW
+For B2:
+- Design a controlled one-time bootstrap for the
+  first governance PR.
+- Use independently reviewed, approved and pinned
+  gate code for the bootstrap.
+- Do not allow an unrestricted fallback to
+  PR-authored gate scripts.
+- Preserve all existing mandatory checks.
+- Fail closed if trusted gate compatibility cannot
+  be established.
+- Do not bypass branch policies or security gates.
+- Document the required gate-owner approval.
 
-Review the actual Git diff and all commits, not just
-previous implementation summaries.
+Preserve all P1-P10, SonarQube, Black Duck and
+Checkmarx changes.
 
-List every change introduced in this branch, grouped
-by P1-P10 and security integrations.
+Keep existing deployment pipelines unchanged.
+MDF changes are out of scope.
 
-For each change provide:
-- Purpose of the change.
-- Files added, modified or removed.
-- What the check enforces.
-- Whether it applies to new code, changed code,
-  existing code or the entire repository.
-- Whether it is blocking or advisory.
-- Existing debt handling.
-- Exception handling.
-- Validation status.
+Run affected tests, trusted and branch quality
+gates, and pipeline configuration validation.
 
-2. VERIFY NEW CODE ENFORCEMENT
+Correct the PR description to acknowledge that
+Black Duck and Checkmarx use enterprise policies
+and are not strictly PR-diff-only checks.
 
-Our primary objective is to prevent new technical
-debt without blocking unrelated existing legacy issues.
+Once B1 is resolved and the approved bootstrap
+approach is confirmed, push the existing feature
+branch and create a PR targeting develop.
 
-Verify this for:
-
-- ESLint errors and warnings.
-- TypeScript errors and suppressions.
-- Next.js architecture and import boundaries.
-- Server/client boundaries.
-- Circular dependencies.
-- Console logging.
-- Cmd+R design tokens.
-- SCSS location and registration.
-- Hardcoded colors, typography and spacing.
-- Inline styles.
-- Tailwind classes.
-- Shared component reuse and duplicate components.
-- Unauthorized UI libraries and dependencies.
-- Dependency license and vulnerability checks.
-- Secret scanning.
-- SonarQube code smells, bugs and vulnerabilities.
-- Security hotspots.
-- Code coverage of at least 80%.
-- Code duplication of no more than 3%.
-- Black Duck.
-- Checkmarx.
-
-Verify that modifying an existing file does not
-automatically cause unrelated legacy violations
-in that file to block the PR.
-
-Verify handling of renamed, moved, deleted and
-newly created files.
-
-Identify all checks that evaluate the entire
-repository or use an enterprise baseline instead
-of the actual PR diff.
-
-Do not weaken mandatory enterprise security policies.
-Document unavoidable exceptions to new-code-only
-enforcement.
-
-Correct confirmed baseline comparison defects,
-but do not undertake unrelated refactoring.
-
-3. SECURITY AND EXCEPTION GOVERNANCE
-
-Verify:
-- Trusted target-branch rules and configurations.
-- PR authors cannot approve their own exceptions.
-- Approved hotspot and false-positive reviews.
-- Expired and unauthorized exceptions are rejected.
-- Black Duck High/Critical policy enforcement.
-- Checkmarx net-new High enforcement.
-- Missing or incomplete scanner evidence blocks.
-- No mandatory gate can be bypassed.
-
-Clearly distinguish Checkmarx enterprise-baseline
-findings and Black Duck server-side policies from
-actual PR-introduced findings.
-
-4. PIPELINE PERFORMANCE AND SCOPE
-
-Confirm:
-- No unnecessary duplicate tests or scans within
-  the PR validation pipeline.
-- No additional agents are provisioned.
-- Existing approved templates and pools are reused.
-- Existing deployment pipeline has zero diff against
-  origin/develop.
-- No changes to application functionality, routing,
-  authentication, RBAC, APIs or UI.
-- MDF changes are out of scope.
-
-Review and explain the next.config.js changes.
-
-5. FINAL VALIDATION
-
-Run:
-- Relevant focused tests.
-- Trusted target-branch quality gate.
-- Branch-rules quality gate.
-- Pipeline configuration validation.
-- Git diff and repository state checks.
-
-Confirm that clean new code passes even when legacy
-debt exists, and that intentional new violations fail.
-
-Do not rerun the entire test suite locally.
-The complete suite can run once in PR CI.
-
-Do not claim external integrations are validated
-unless they have actually run successfully.
-
-6. PR PREPARATION
-
-Provide:
-- Complete list of branch changes.
-- Final P1-P10 status.
-- New-code versus existing-code enforcement matrix.
-- Blocking versus advisory checks.
-- Remaining configuration and known limitations.
-- Test evidence.
-- PR title and detailed description.
-- First PR validation checklist.
-
-Confirm the branch is clean and ready.
-
-Do not create another branch, rewrite commit history,
-push or merge until I review the final results.
-
-After my approval, push the existing branch and
-create a PR targeting develop. Do not auto-complete
-or merge the PR.
+Do not auto-complete, merge or bypass policies.
