@@ -1,33 +1,58 @@
-Proceed with the Checkmarx PR reporting improvements
-on the existing branch.
+Continue on feature/pr-architecture-rules and finalize
+SonarQube governance in the frontend PR check.
 
-1. Display existing, new and total findings separately
-   for High, Medium and Low severities.
+Reuse the existing shared SonarQube template, service
+connection, agent pools and coverage generation.
 
-2. Reuse CxNewMediumCount and CxNewLowCount from
-   the existing shared Checkmarx template.
+Enforce the following on PR new code:
 
-3. Display the scan ID, scan status, applied thresholds,
-   blocking reason and scan report or artifact link.
+- Zero new issues, including code smells, bugs and
+  vulnerabilities.
+- Maximum 3% code duplication.
+- Minimum 80% test coverage.
+- 100% security hotspot review.
+- A ratings for security, reliability and maintainability.
+- Block failed, missing or incomplete quality gate
+  results.
 
-4. Verify whether a single new High finding blocks
-   the PR. Our required threshold is zero new High
-   findings, subject to approved AppSec policy.
+Verify SonarQube analysis maps to the actual Azure
+DevOps PR, source branch, target branch and analyzed
+commit, not just the main project branch.
 
-5. Report any existing Medium findings that block
-   under the enterprise policy. Do not silently weaken
-   or bypass the shared security policy.
+Check whether small-change exemptions affect the
+coverage and duplication thresholds. Require strict
+enforcement where supported.
 
-6. Clearly distinguish enterprise baseline findings
-   from findings introduced specifically by the PR.
+Report existing and new findings separately.
+Do not block unrelated legacy technical debt.
 
-7. Correct the consolidated PRSummary wording.
+Support controlled false-positive and hotspot review
+workflows with authorized reviewers, justification,
+PBI references and approved temporary exceptions.
+Do not allow exceptions to bypass mandatory SonarQube
+or enterprise security policies.
 
-8. Reuse existing configuration for report links.
-   Do not hardcode credentials or expose secrets.
+Enhance the existing PRSummary with:
+- New and existing issue counts.
+- Severity breakdown.
+- Coverage and duplication percentages.
+- Hotspot review status.
+- Quality gate status.
+- Exact blocking reasons.
+- Affected files and remediation guidance.
+- Direct SonarQube PR analysis links.
 
-9. Preserve existing security evidence validation,
-   production pipelines and shared templates.
+Prevent unauthorized exclusions, NOSONAR suppressions
+and weakening of quality gate configurations.
 
-Run focused tests only. Do not rerun the full test suite.
+Avoid duplicate Sonar scans, duplicate test execution
+and additional build agents.
+
+Preserve P1-P10, Checkmarx and Black Duck changes.
+Do not modify the normal deployment pipeline or
+application functionality.
+
+Run focused tests and relevant gate checks only.
+Document required SonarQube server-side configuration.
+
 Do not create another branch, push or merge.
