@@ -1,47 +1,28 @@
-Continue on the existing feature/pr-architecture-rules branch.
+Update the existing frontend deployment pipeline,
+not the PR validation pipeline.
 
-Do not repeat or reimplement P1-P10.
+Black Duck and Checkmarx are already configured for
+PreProd and Prod using the Modern Deployment Framework.
 
-Complete the remaining enterprise security and CI integration.
+Review the existing PreProd and Prod configuration and
+extend the same security scanning and gating configuration
+to lower environments.
 
-1. Review the existing production deployment pipeline in this
-   repository and identify the approved modern deployment
-   templates for Black Duck and Checkmarx.
+Requirements:
+- Reuse existing modern deployment templates.
+- Reuse the established Black Duck and Checkmarx configuration.
+- Map environment-specific parameters, service connections,
+  scan projects and security policies appropriately.
+- Apply the same supported High and Critical severity
+  enforcement to lower environments.
+- Preserve existing PreProd and Prod behavior.
+- Do not duplicate templates or create another pipeline.
+- Do not provision additional agents.
+- Do not modify the completed PR check governance implementation.
+- Preserve existing deployment approvals and permissions.
 
-2. Review the existing remote feature branch containing
-   Black Duck and Checkmarx PR gating. Reuse applicable
-   changes without blindly merging the entire branch.
+Make minimal changes and run focused pipeline validation only.
+Provide the environment-wise configuration mapping and
+identify any external configuration required.
 
-3. Integrate the approved modern security scanning templates
-   into the existing frontend PR check for lower environments.
-
-4. Enforce newly introduced High and Critical findings in
-   accordance with enterprise security policy. Track existing
-   findings separately using a trusted baseline where supported.
-
-5. Use existing agent pools and minimize duplicate execution.
-   Do not provision additional agents.
-
-6. Ensure mandatory scans cannot silently pass when skipped,
-   unavailable, incomplete, or failed.
-
-7. Verify the existing SonarQube template supports PR analysis
-   and mandatory quality gate verification.
-
-8. Publish consolidated SonarQube, Black Duck, Checkmarx,
-   coverage and PR governance results in the build summary.
-
-9. Preserve production deployment behavior. PR validation
-   must not trigger deployment.
-
-10. Document any required Azure DevOps, service connection,
-    scanner or SonarQube configuration.
-
-Run only focused validation for the pipeline changes.
-Do not repeat the full 1,990-test suite unnecessarily.
-
-Do not create another branch, rebase, push or merge.
-
-If approved templates require a different agent pool or
-cannot support the requested enforcement, report the
-constraint rather than weakening the security checks.
+Do not push or merge.
