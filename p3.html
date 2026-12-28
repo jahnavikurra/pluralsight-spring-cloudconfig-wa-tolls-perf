@@ -1,9 +1,9 @@
-Proceed with pushing the existing feature/pr-architecture-rules branch and creating a draft PR targeting develop.
-- Preserve all P1–P10 governance changes.
-- Retain SonarQube, Black Duck and Checkmarx in the PR check.
-- Keep existing deployment pipelines and shared MDF templates unchanged.
-- Provide the full commit hash and instructions for configuring the protected bootstrap variable.
-- Ensure bootstrap approval is independently controlled by authorized gate owners.
-- Do not bypass any quality gates, enable auto-complete or merge the PR.
-- Do not rerun the full test suite locally. Validate through the actual Azure DevOps PR pipeline.
-- Return the PR URL and remaining configuration requirements.
+Proceed with Option 2 and retain the existing branch and PR #335678.
+- Push the three completed review fixes.
+- Preserve all P1–P10 governance, SonarQube, Black Duck and Checkmarx changes.
+- Correct the bootstrap documentation to accurately describe its security limitations.
+- Require independent gate-owner approval, approval reset on new pushes and blocking PR build validation before merge.
+- Provide the updated full bootstrap commit hash for independent approval.
+- Reply to the three fixed review comments. Keep the critical bootstrap comment open until the required protections are verified.
+- Do not create another branch, modify MDF or change the existing deployment pipeline.
+- Do not rerun the full test suite locally, bypass policies or merge the PR.
