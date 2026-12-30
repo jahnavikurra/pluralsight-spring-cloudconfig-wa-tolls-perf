@@ -1,17 +1,24 @@
-The gate-owner-approved bootstrap variable has been
-updated to the latest commit.
+Investigate build #2452519 for PR #335678.
 
-Requeue PR #335678 and monitor the pipeline.
+The Black Duck scan passed, but the trusted governance
+check failed with exit code 2 because
+scripts/sonar-quality-gate.mjs differs from the
+approved bootstrap commit.
 
-Verify all P1-P10 governance checks, coverage,
-SonarQube, Black Duck, Checkmarx and PRSummary.
+Perform a read-only investigation first:
 
-Confirm that SonarQube rule S4036 is resolved,
-security rating is A, and the analysis maps to
-the correct PR and commit.
+1. Check the current PR head commit.
+2. Check PR_GATE_BOOTSTRAP_COMMIT in pipeline 15862.
+3. Check the actual source and merge commits used
+   by build #2452519.
+4. Compare protected gate files between the approved
+   commit and the pipeline checkout.
+5. Identify whether the cause is an outdated variable,
+   an outdated build, a target branch change or
+   incorrect checkout handling.
 
-Report any failures with exact reasons, file names,
-line numbers and remediation details.
+Return the exact root cause and required correction.
 
-Do not make speculative changes or weaken any gates.
-Do not merge or enable auto-complete.
+Do not modify code, bypass bootstrap validation,
+change security policies or requeue until the cause
+is confirmed.
