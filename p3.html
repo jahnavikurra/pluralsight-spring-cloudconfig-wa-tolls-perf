@@ -1,29 +1,34 @@
-Review the pending local changes from the latest
-Copilot review round for secret scanning, coverage
-and duplication scope.
+Investigate the Checkmarx Get Cx ScanID failure
+in Azure DevOps build #2452561 for PR #335678.
 
-Include only confirmed fixes necessary for the
-existing PR governance requirements.
+Error:
+"No Scan ID Found! Please ensure scan task
+was run successfully!"
 
-Ensure:
-- Existing technical debt does not block new PRs
-  under new-code-only governance rules.
-- Newly introduced secrets are blocked.
-- Changed-line coverage remains at least 80%.
-- New-code duplication remains at most 3%.
-- No weakening of security or architecture rules.
-- Scanner enterprise policies remain unchanged.
-- No changes to MDF, deployment pipelines,
-  shared templates or application functionality.
+The SAST scan task shows success but completed
+in approximately 2 seconds.
 
-Run focused regression tests and verify the branch
-gate passes.
+Compare this run against successful Checkmarx
+build #2452218.
 
-Commit and push the validated fixes to the existing
-branch and PR #335678.
+Investigate:
+- Whether an actual Checkmarx scan was initiated.
+- Full SAST scan task logs and input parameters.
+- Scan ID generation and extraction.
+- Skipped scans, incremental scans or scan reuse.
+- Project and branch mapping.
+- Shared template version and configuration.
+- Whether concurrent pipeline runs affected the scan.
 
-Return the final commit hash for bootstrap approval.
-Do not modify the bootstrap variable yourself.
+Determine whether this is a transient Checkmarx
+issue, shared enterprise template issue or a
+PR pipeline configuration defect.
 
-Perform no further speculative enhancements.
-Do not requeue, merge or enable auto-complete.
+Perform a read-only investigation first.
+Do not modify shared templates, MDF, deployment
+pipelines or security gate thresholds.
+
+Do not bypass missing scan evidence, make speculative
+changes or requeue until the cause is confirmed.
+
+Return the exact root cause and recommended fix.
