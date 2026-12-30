@@ -1,24 +1,29 @@
-Investigate build #2452519 for PR #335678.
+Review the pending local changes from the latest
+Copilot review round for secret scanning, coverage
+and duplication scope.
 
-The Black Duck scan passed, but the trusted governance
-check failed with exit code 2 because
-scripts/sonar-quality-gate.mjs differs from the
-approved bootstrap commit.
+Include only confirmed fixes necessary for the
+existing PR governance requirements.
 
-Perform a read-only investigation first:
+Ensure:
+- Existing technical debt does not block new PRs
+  under new-code-only governance rules.
+- Newly introduced secrets are blocked.
+- Changed-line coverage remains at least 80%.
+- New-code duplication remains at most 3%.
+- No weakening of security or architecture rules.
+- Scanner enterprise policies remain unchanged.
+- No changes to MDF, deployment pipelines,
+  shared templates or application functionality.
 
-1. Check the current PR head commit.
-2. Check PR_GATE_BOOTSTRAP_COMMIT in pipeline 15862.
-3. Check the actual source and merge commits used
-   by build #2452519.
-4. Compare protected gate files between the approved
-   commit and the pipeline checkout.
-5. Identify whether the cause is an outdated variable,
-   an outdated build, a target branch change or
-   incorrect checkout handling.
+Run focused regression tests and verify the branch
+gate passes.
 
-Return the exact root cause and required correction.
+Commit and push the validated fixes to the existing
+branch and PR #335678.
 
-Do not modify code, bypass bootstrap validation,
-change security policies or requeue until the cause
-is confirmed.
+Return the final commit hash for bootstrap approval.
+Do not modify the bootstrap variable yourself.
+
+Perform no further speculative enhancements.
+Do not requeue, merge or enable auto-complete.
