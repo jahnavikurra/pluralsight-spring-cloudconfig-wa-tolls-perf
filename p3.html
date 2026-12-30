@@ -1,59 +1,19 @@
-Enhance the existing PR governance pipeline to provide
-actionable failure diagnostics instead of generic exit
-code 1 or quality gate failure messages.
+Once the gate-owner-approved bootstrap variable has
+been updated, requeue PR #335678 against the latest
+commit and monitor the pipeline until completion.
 
-Apply this to SonarQube, Black Duck, Checkmarx and
-all P1-P10 governance checks.
+Continue using the existing SonarQube-PROD service
+connection through supported secure authentication.
 
-For every failed check, report the available:
+Verify that:
+- Sonar analysis matches the current PR and commit.
+- Actual failed quality gate conditions are logged.
+- New issues include file, line, severity and rule.
+- PRSummary displays all blocking findings.
+- Black Duck, Checkmarx and P1-P10 checks still pass.
+- No credentials are exposed in logs or artifacts.
+- No deployment stages are triggered.
 
-- Check name and status
-- Failed condition
-- Expected threshold versus actual value
-- File path and line number
-- Rule ID and severity
-- Issue description
-- Recommended remediation
-- New versus existing finding, where supported
-- Direct link to the scanner report
-- Total blocking and advisory findings
-
-For SonarQube, retrieve the actual failed quality gate
-conditions and new PR issues, even when
-SonarQubeAnalyze exits with code 1 after uploading
-the analysis report.
-
-Ensure diagnostic reporting runs after failures without
-changing the original failure verdict.
-
-Include the results in:
-1. Azure DevOps pipeline logs
-2. Azure DevOps error and warning annotations
-3. Consolidated PRSummary
-4. Downloadable report artifacts
-
-Clearly distinguish:
-- Actual policy violations
-- Missing configuration
-- Authentication failures
-- Scanner execution failures
-- Missing or incomplete evidence
-
-Reuse existing scanner integrations and trusted
-governance scripts. Do not expose credentials or
-sensitive source content in logs.
-
-Where scanner details are unavailable, explicitly report
-that limitation instead of inventing findings.
-
-Do not weaken quality gates, change thresholds, bypass
-checks, duplicate scans or provision additional agents.
-
-Do not modify MDF, shared enterprise templates,
-deployment pipelines or application functionality.
-
-Add focused regression tests covering failure reporting
-and preservation of the original blocking verdict.
-
-Continue using feature/pr-architecture-rules
-and PR #335678. Do not merge the PR.
+Report any remaining failures with their exact root cause.
+Do not make speculative code changes, weaken policies,
+merge the PR or enable auto-complete.
