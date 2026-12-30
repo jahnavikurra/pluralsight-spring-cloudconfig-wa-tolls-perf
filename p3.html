@@ -1,15 +1,59 @@
-Investigate the latest PR Check failure for PR #335678 on feature/pr-architecture-rules, specifically the Checkmarx gate PowerShell exit code 1.
+Enhance the existing PR governance pipeline to provide
+actionable failure diagnostics instead of generic exit
+code 1 or quality gate failure messages.
 
-1. Review actual Azure DevOps pipeline logs and identify the exact root cause.
-2. Determine whether the failure is due to existing findings, new findings, missing evidence, bootstrap or configuration issues.
-3. Validate SonarQube, Black Duck, Checkmarx and all P1-P10 governance checks.
-4. Fix confirmed implementation issues without weakening security thresholds or bypassing quality gates.
-5. Reuse existing scanner templates, service connections and agent pools.
-6. Do not modify MDF, shared templates or the existing deployment pipeline.
-7. Preserve new-code-only enforcement wherever supported and document scanner policy limitations.
-8. Verify PRSummary accurately reports all findings and blocking reasons.
-9. Do not rerun the full test suite locally.
-10. Commit and push necessary fixes to the existing branch and PR.
-11. Report remaining configuration requirements before requeuing the PR Check.
+Apply this to SonarQube, Black Duck, Checkmarx and
+all P1-P10 governance checks.
 
-Keep the existing PR in draft mode. Do not create a new branch or PR, merge, enable auto-complete or bypass policies.
+For every failed check, report the available:
+
+- Check name and status
+- Failed condition
+- Expected threshold versus actual value
+- File path and line number
+- Rule ID and severity
+- Issue description
+- Recommended remediation
+- New versus existing finding, where supported
+- Direct link to the scanner report
+- Total blocking and advisory findings
+
+For SonarQube, retrieve the actual failed quality gate
+conditions and new PR issues, even when
+SonarQubeAnalyze exits with code 1 after uploading
+the analysis report.
+
+Ensure diagnostic reporting runs after failures without
+changing the original failure verdict.
+
+Include the results in:
+1. Azure DevOps pipeline logs
+2. Azure DevOps error and warning annotations
+3. Consolidated PRSummary
+4. Downloadable report artifacts
+
+Clearly distinguish:
+- Actual policy violations
+- Missing configuration
+- Authentication failures
+- Scanner execution failures
+- Missing or incomplete evidence
+
+Reuse existing scanner integrations and trusted
+governance scripts. Do not expose credentials or
+sensitive source content in logs.
+
+Where scanner details are unavailable, explicitly report
+that limitation instead of inventing findings.
+
+Do not weaken quality gates, change thresholds, bypass
+checks, duplicate scans or provision additional agents.
+
+Do not modify MDF, shared enterprise templates,
+deployment pipelines or application functionality.
+
+Add focused regression tests covering failure reporting
+and preservation of the original blocking verdict.
+
+Continue using feature/pr-architecture-rules
+and PR #335678. Do not merge the PR.
