@@ -1,30 +1,17 @@
-Before requeuing PR #335678, resolve the known SonarQube
-security vulnerability in src/test/pr-quality-repo.ts
-at line 19 related to unsafe PATH configuration.
+The gate-owner-approved bootstrap variable has been
+updated to the latest commit.
 
-Implement a secure, cross-platform fix that preserves
-existing test functionality.
+Requeue PR #335678 and monitor the pipeline.
 
-Do not suppress the finding, exclude test files or
-relax the security rating requirement.
+Verify all P1-P10 governance checks, coverage,
+SonarQube, Black Duck, Checkmarx and PRSummary.
 
-Preserve all P1-P10 governance checks, Sonar diagnostics,
-Black Duck and Checkmarx integrations.
+Confirm that SonarQube rule S4036 is resolved,
+security rating is A, and the analysis maps to
+the correct PR and commit.
 
-Continue using the existing SonarQube-PROD service
-connection through supported secure authentication.
+Report any failures with exact reasons, file names,
+line numbers and remediation details.
 
-Do not modify application functionality, MDF, shared
-enterprise templates or deployment pipelines.
-
-Run focused regression tests and confirm no new
-blocking violations locally.
-
-Commit and push to the existing branch and PR #335678.
-Update the PR description with the final commit hash.
-
-Return the new PR_GATE_BOOTSTRAP_COMMIT value for
-independent gate-owner review and approval.
-
-Do not requeue until the approved variable is updated.
+Do not make speculative changes or weaken any gates.
 Do not merge or enable auto-complete.
