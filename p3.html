@@ -1,34 +1,45 @@
-Investigate the Checkmarx Get Cx ScanID failure
-in Azure DevOps build #2452561 for PR #335678.
+Address the Checkmarx execution issue and optimize the existing frontend PR validation pipeline for PR #335678.
 
-Error:
-"No Scan ID Found! Please ensure scan task
-was run successfully!"
+1. CHECKMARX FIX
 
-The SAST scan task shows success but completed
-in approximately 2 seconds.
+- Investigate and address the Get Cx ScanID failure.
+- Ensure Checkmarx executes in synchronous mode for PR validation, waits for scan completion and retrieves the correct scan ID.
+- Reuse the existing enterprise Checkmarx configuration, agent pool, credentials and scanning policies.
+- Address the manual execution limitation without modifying shared enterprise templates. If this requires a shared template change, report it separately.
+- Ensure missing or incomplete scan evidence fails with an actionable error message.
+- Do not perform duplicate scans or reuse stale scan results.
+- Requeue through the existing PR build validation policy, not through Run Pipeline.
 
-Compare this run against successful Checkmarx
-build #2452218.
+2. PIPELINE PERFORMANCE OPTIMIZATION
 
-Investigate:
-- Whether an actual Checkmarx scan was initiated.
-- Full SAST scan task logs and input parameters.
-- Scan ID generation and extraction.
-- Skipped scans, incremental scans or scan reuse.
-- Project and branch mapping.
-- Shared template version and configuration.
-- Whether concurrent pipeline runs affected the scan.
+- Analyze actual task durations and identify the critical path.
+- Eliminate redundant npm installations, checkouts, initialization and test executions.
+- Optimize npm dependency caching using package-lock.json.
+- Optimize Vitest execution without increasing agent count.
+- Run independent PR governance, Black Duck, Checkmarx and test jobs in parallel where existing agent capacity permits.
+- Generate test coverage once and reuse it for SonarQube and changed-line coverage validation.
+- Reuse existing scanner configurations and service connections.
+- Remove unnecessary waiting and redundant processing without compromising scan completion.
+- Preserve detailed failure diagnostics and consolidated PRSummary.
+- Target a total PR validation time of 10–15 minutes where feasible.
 
-Determine whether this is a transient Checkmarx
-issue, shared enterprise template issue or a
-PR pipeline configuration defect.
+3. CONSTRAINTS
 
-Perform a read-only investigation first.
-Do not modify shared templates, MDF, deployment
-pipelines or security gate thresholds.
+- Do not modify shared enterprise templates.
+- Do not modify MDF or deployment pipelines.
+- Do not increase agent count or capacity.
+- Do not weaken or bypass security and quality gates.
+- Preserve existing scanner thresholds.
+- Maintain 80% changed-line coverage and maximum 3% new-code duplication.
+- Preserve new-code-only governance.
+- Preserve the trusted-gate bootstrap mechanism.
+- Do not introduce additional tokens or credentials.
+- Do not modify application functionality.
 
-Do not bypass missing scan evidence, make speculative
-changes or requeue until the cause is confirmed.
+Perform root-cause analysis first and implement only necessary fixes and proven performance optimizations in the existing feature branch.
 
-Return the exact root cause and recommended fix.
+Run regression tests and report the files changed, expected performance improvements and remaining limitations.
+
+If protected gate files change, provide the final commit hash for independent gate-owner approval. Do not automatically update the bootstrap variable.
+
+Keep PR #335678 as a draft. Do not merge or enable auto-complete.
